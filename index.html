@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rally</title>
+<meta name="claude:search" content="Rally is a personal motivation app that builds a playlist of talks for how you feel right now. Pick a mood such as anxious, burnt out or hyped up and get a mix of pep talks, explicit trash talk and sermons, each with a Bible verse for that mood. Browse more than 200 talks by speaker, moment or length, with a clean-only switch. Save talks, share one with a friend and keep a list of your own wins. It looks like a dark music streaming app with colorful mood tiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6f3,#141012);--card:light-dark(#ffffff,#211b1e);--card2:light-dark(#f2e9e5,#2b2327);
+--ink:light-dark(#1d1517,#f6eef0);--mute:light-dark(#6d5f63,#b7a8ad);--line:light-dark(#e6dad5,#342b2f);
+--acc:#ff5a3c;--acc2:light-dark(#c2185b,#ff8fb1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:170px}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0;line-height:1.08}
+h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+h2{font-size:22px;font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font:800 24px Outfit,sans-serif;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--acc),#ffb199,var(--acc2),var(--acc));display:block}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.iconbtn svg{width:22px;height:22px}
+section{margin:26px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:12px}
+.sec-h a{color:var(--acc2);font-weight:600;font-size:15px;text-decoration:none}
+.hero{padding:22px 0 6px}
+.hero p{color:var(--mute);margin:8px 0 0}
+.moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mood{position:relative;border-radius:16px;min-height:86px;padding:14px;text-align:left;color:#fff;font:700 17px/1.15 Outfit,sans-serif;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.mood::after{content:"";position:absolute;right:-18px;bottom:-26px;width:84px;height:84px;border-radius:50%;border:12px solid rgba(255,255,255,.18)}
+.mood small{display:block;font:500 13px Inter,sans-serif;opacity:.85;margin-top:6px}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.tile{flex:0 0 156px;scroll-snap-align:start;text-align:left}
+.tile .art{width:156px;height:156px;border-radius:14px}
+.tile b{display:block;margin-top:8px;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile span{color:var(--mute);font-size:13px}
+.art{position:relative;display:grid;place-items:center;color:#fff;overflow:hidden;flex:none}
+.art .ini{font:800 40px Outfit,sans-serif;letter-spacing:-1px;opacity:.95;position:relative}
+.art .tag{position:absolute;left:8px;bottom:8px;font:600 11px Inter,sans-serif;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:99px}
+.art::before{content:"";position:absolute;inset:auto -30% -45% auto;width:90%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14)}
+.art.sm{width:56px;height:56px;border-radius:10px}.art.sm .ini{font-size:18px}.art.sm .tag{display:none}
+.moment{flex:0 0 220px;scroll-snap-align:start;border-radius:18px;padding:16px;min-height:120px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.moment b{font:700 20px Outfit,sans-serif}.moment span{font-size:13px;opacity:.9}
+.word{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.word q{display:block;font:600 19px/1.35 Outfit,sans-serif;quotes:none}
+.word cite{display:block;color:var(--mute);font-style:normal;font-size:14px;margin-top:8px}
+.list{display:flex;flex-direction:column}
+.trk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.trk .meta{text-align:left;padding:0}
+.trk b{display:block;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk span{color:var(--mute);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk .acts{display:flex}
+.trk .acts button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.trk .acts svg{width:21px;height:21px}
+.on svg{fill:var(--acc);stroke:var(--acc)}
+.ex{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;background:var(--mute);color:var(--bg);font:700 11px/1 Inter,sans-serif;font-style:normal;margin-right:6px;vertical-align:2px}
+.tile .ex{vertical-align:1px}
+a.trk{color:inherit}
+.mhero{border-radius:0 0 26px 26px;color:#fff;padding:26px 0 24px;margin-bottom:8px}
+.mhero h1{color:#fff}
+.mhero q{display:block;font:500 17px/1.45 Inter,sans-serif;quotes:none;margin-top:12px;max-width:640px;opacity:.95}
+.mhero cite{font-style:normal;font-size:14px;opacity:.8;display:block;margin-top:4px}
+.mhero .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pill svg{width:18px;height:18px}
+.pill.w{background:#fff;color:#1d1517}.pill.g{background:rgba(255,255,255,.2);color:#fff}
+.pill.a{background:var(--acc);color:#fff}.pill.o{background:var(--card2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;background:var(--card2);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.empty{color:var(--mute);padding:18px 0}
+input,textarea{font:16px Inter,sans-serif;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px}
+.search{margin-top:16px}
+.wins{display:grid;gap:10px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.win small{color:var(--mute);display:block;font-size:13px}
+.win button{width:44px;height:44px;flex:none;color:var(--mute)}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.bot .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+nav.bot a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none}
+nav.bot a svg{width:24px;height:24px}
+nav.bot a[aria-current=page]{color:var(--acc)}
+#player{position:fixed;z-index:40;left:0;right:0;background:var(--card);border-top:1px solid var(--line)}
+#player[hidden]{display:none}
+#player.dock{bottom:64px;bottom:calc(64px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+#player.full{inset:0;overflow:auto;background:var(--bg);border:0}
+.pv{background:#000;aspect-ratio:16/9;width:100%;max-height:60vh;display:none}
+.pv iframe,.pv>div{width:100%;height:100%;border:0;display:block}
+.embed .pv{display:block}
+.dock.embed .pv{height:200px;aspect-ratio:auto;max-width:356px;margin:0 auto}
+.pbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 14px}
+.pbar .meta{text-align:left}
+.pbar b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar span{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pbar .ctl{display:flex}
+.pbar .ctl button,.pbar .ctl a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.pbar svg{width:22px;height:22px}
+.full .pbar{display:none}
+.pfull{display:none;max-width:640px;margin:0 auto;padding:16px 18px 40px}
+.full .pfull{display:block}
+.pfull .art.big{width:min(78vw,320px);height:min(78vw,320px);border-radius:22px;margin:16px auto}
+.embed .pfull .art.big{display:none}
+.pfull .art.big .ini{font-size:84px}
+.pfull h2{font-size:26px;margin-top:12px}
+.pfull .sub{color:var(--mute);margin-top:4px}
+.pctl{display:flex;justify-content:center;align-items:center;gap:14px;margin:20px 0}
+.pctl button{width:52px;height:52px;border-radius:50%;background:var(--card2);display:grid;place-items:center}
+.pctl svg{width:24px;height:24px}
+.pctl .main{width:auto;padding:0 22px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px;min-height:56px;text-decoration:none}
+.ptop{display:flex;justify-content:space-between;align-items:center}
+.ptop span{color:var(--mute);font-size:14px;font-weight:600}
+.pacts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.note{color:var(--mute);font-size:13px;text-align:center;margin-top:16px}
+.upnext{margin-top:26px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;align-items:end}
+.sheet[hidden]{display:none}
+.sheet>div{background:var(--bg);border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto}
+.sheet h2{margin-bottom:10px}
+.sheet textarea{min-height:110px;resize:vertical}
+.sheet .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sheet .msg{color:var(--mute);font-size:14px;margin-top:10px;min-height:20px}
+#reel{position:fixed;inset:0;z-index:70;display:grid;place-items:center;text-align:center;color:#fff;background:linear-gradient(160deg,#ff5a3c,#b3122e 55%,#3a0b16);padding:30px}
+#reel[hidden]{display:none}
+#reel p{font:800 clamp(30px,7vw,54px)/1.1 Outfit,sans-serif;max-width:760px;margin:0}
+#reel small{display:block;margin-top:16px;opacity:.85;font-size:15px}
+#reel .x{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.2)}
+#reel .nav{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+@media (prefers-reduced-motion:no-preference){.mood,.tile,.moment{transition:transform .15s}.mood:active,.tile:active,.moment:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home"><i></i>Rally</a>
+<a class="iconbtn" href="#search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+</div></header>
+
+<main id="view" class="wrap"></main>
+
+<div id="player" hidden>
+  <div class="pfull" id="pfull"></div>
+  <div class="pv"><div id="yt"></div></div>
+  <div class="pbar" id="pbar"></div>
+</div>
+
+<nav class="bot"><div class="wrap" id="nav"></div></nav>
+
+<div class="sheet" id="share" hidden><div role="dialog" aria-modal="true" aria-labelledby="shareH">
+  <h2 id="shareH">Send this to a friend</h2>
+  <textarea id="shareText" aria-label="Message to send"></textarea>
+  <div class="btns">
+    <button class="pill a" id="copyBtn" type="button">Copy message</button>
+    <a class="pill o" id="smsBtn" href="#">Text it</a>
+    <button class="pill o" id="shareClose" type="button">Close</button>
+  </div>
+  <div class="msg" id="shareMsg"></div>
+</div></div>
+
+<div class="sheet" id="winSheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="winH">
+  <h2 id="winH">Add a win</h2>
+  <form id="winForm">
+    <textarea id="winText" placeholder="Big or small. Finished my paper, hit a PR, got both kids to bed on time." aria-label="Your win"></textarea>
+    <div class="btns"><button class="pill a" type="submit">Save win</button><button class="pill o" type="button" id="winClose">Cancel</button></div>
+  </form>
+</div></div>
+
+<div id="reel" hidden role="dialog" aria-modal="true" aria-label="Your wins">
+  <button class="iconbtn x" id="reelX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div><p id="reelP"></p><small id="reelS"></small></div>
+  <div class="nav"><button class="pill g" id="reelPrev">Back</button><button class="pill w" id="reelNext">Next win</button></div>
+</div>
+
+<script>
+{
+const ic={
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+ next:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5.5v13a1 1 0 0 0 1.55.83L16 13v5.5h2v-13h-2V11L6.55 4.67A1 1 0 0 0 5 5.5Z"/></svg>',
+ prev:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5.5v13a1 1 0 0 1-1.55.83L8 13v5.5H6v-13h2V11l9.45-6.33A1 1 0 0 1 19 5.5Z"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.3 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>',
+ moods:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2" stroke-linecap="round"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg>',
+ lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v16M10 4v16M15 4.5l4.5 15"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+
+// first library date; talks added in later weekly batches carry their own date
+const LAUNCH='2026-12-26';
+const MOODS=[
+ {id:'badass',name:'Like a badass',c:['#ff5a3c','#b3122e'],v:['For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.','2 Timothy 1:7']},
+ {id:'hyped',name:'Hyped up',c:['#ff3d6e','#a3124a'],v:['I can do all things through Christ which strengtheneth me.','Philippians 4:13']},
+ {id:'determined',name:'Determined',c:['#e0483a','#6e1717'],v:['I press toward the mark for the prize of the high calling of God in Christ Jesus.','Philippians 3:14']},
+ {id:'getitdone',name:'Get it done',c:['#ff7043','#9c2f12'],v:['And whatsoever ye do, do it heartily, as to the Lord, and not unto men.','Colossians 3:23']},
+ {id:'excited',name:'Excited',c:['#ffb627','#d9480f'],v:['This is the day which the LORD hath made; we will rejoice and be glad in it.','Psalm 118:24']},
+ {id:'fresh',name:'Fresh start',c:['#3fc895','#17694c'],v:['It is of the LORD\u2019s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.','Lamentations 3:22-23']},
+ {id:'challenged',name:'Challenged',c:['#f2793a','#a8380c'],v:['Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.','Joshua 1:9']},
+ {id:'procrastinating',name:'Procrastinating',c:['#c99a4e','#6b4b1f'],v:['Whatsoever thy hand findeth to do, do it with thy might.','Ecclesiastes 9:10']},
+ {id:'stuck',name:'Unmotivated or stuck',c:['#a3836c','#4f3a2b'],v:['Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.','Isaiah 43:19']},
+ {id:'lowconf',name:'Confidence is low',c:['#ee7fa6','#a83a63'],v:['I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.','Psalm 139:14']},
+ {id:'stressed',name:'Stressed',c:['#2fa39b','#155a57'],v:['Come unto me, all ye that labour and are heavy laden, and I will give you rest.','Matthew 11:28']},
+ {id:'overwhelmed',name:'Overwhelmed',c:['#4c8fd8','#1f4373'],v:['From the end of the earth will I cry unto thee, when my heart is overwhelmed: lead me to the rock that is higher than I.','Psalm 61:2']},
+ {id:'anxious',name:'Anxious',c:['#5aa9c4','#235d72'],v:['Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.','Philippians 4:6']},
+ {id:'burntout',name:'Burnt out',c:['#d06a43','#5e2817'],v:['But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.','Isaiah 40:31']},
+ {id:'defeated',name:'Defeated',c:['#5d6e91','#262f48'],v:['Rejoice not against me, O mine enemy: when I fall, I shall arise; when I sit in darkness, the LORD shall be a light unto me.','Micah 7:8']},
+ {id:'sad',name:'Sad',c:['#6a8bb2','#2e425a'],v:['The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.','Psalm 34:18']},
+ {id:'lost',name:'Lost',c:['#7f9160','#3f4a2c'],v:['Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.','Proverbs 3:5-6']},
+ {id:'grateful',name:'Grateful or reflective',c:['#d9a35c','#8a5a22'],v:['In every thing give thanks: for this is the will of God in Christ Jesus concerning you.','1 Thessalonians 5:18']}
+];
+const M=Object.fromEntries(MOODS.map(m=>[m.id,m]));
+
+// kind: f = faith, c = champions. len: q = quick hit, t = talk, s = sermon
+const T=[
+ ['XZ5rkA8GcDs','Who You Talking To?','Robert Madu','Elevation Church','f','s','lowconf defeated anxious',''],
+ ['r5p64ayAp1E','I\u2019m Annoyed','Robert Madu','Elevation Church','f','s','stressed overwhelmed challenged',''],
+ ['F7JbRH-WIZc','Living In The Tension','Robert Madu','Elevation Church','f','s','stressed lost challenged',''],
+ ['rXzNPL2uou0','Where Restoration Starts','Robert Madu','Elevation Church','f','s','defeated sad fresh',''],
+ ['-GeUzBxPC2E','From The Window To The Fall','Robert Madu','Transformation Church','f','s','lost fresh stuck',''],
+ ['4NNZ3kQoobw','You Can\u2019t Give Me What\u2019s Already Mine','T.D. Jakes','The Potter\u2019s House','f','s','badass lowconf determined',''],
+ ['L87UQ9vNapY','I\u2019ll Know It When I See It','T.D. Jakes','The Potter\u2019s House','f','s','lost excited grateful',''],
+ ['Bp2MzyoHa7k','Don\u2019t Forget Where You Come From','Steven Furtick','Elevation Church','f','s','grateful lowconf',''],
+ ['KOgKql0UEpI','The War Of Whispers','Steven Furtick','Elevation Church','f','s','anxious lowconf',''],
+ ['9yoaNVFo-tI','When The Battle Chooses You','Steven Furtick','Elevation Church','f','s','challenged badass defeated',''],
+ ['gV9JugO_5Mk','Faith To Stay','Steven Furtick','Elevation Church','f','s','stuck burntout determined',''],
+ ['QIjIvvHGJ9E','A Troubled Mind And An Open Door','Steven Furtick','Elevation Church','f','s','anxious overwhelmed stressed',''],
+ ['-UxbhHMtn3Q','God Has Placed You Right Where You Need to Be','Priscilla Shirer','TBN','f','s','lost stuck grateful',''],
+ ['oBY-Dg_rRfU','How Your Faith Can Overcome Doubt and Fear','Sarah Jakes Roberts','Women of Faith on TBN','f','s','anxious lowconf',''],
+ ['1aDbxYKVxN0','Trust God to Lead You Forward Into Your Purpose','Sarah Jakes Roberts','TBN','f','s','lost fresh determined',''],
+ ['YSlkOoiuDeo','Trusting God in the Wilderness','Christine Caine','TBN','f','s','sad lost burntout',''],
+ ['xT2oAWcq0wg','Put Your Hope in God','Craig Groeschel','Life.Church','f','s','sad defeated burntout overwhelmed',''],
+ ['zjVaK5qaqqw','The Treasures of Darkness','Levi Lusko','Fresh Life Church','f','s','sad defeated',''],
+ ['RY6MWgQdbnQ','Addressing Self-Sabotaging Tendencies','Levi Lusko','Fresh Life Church','f','s','procrastinating stuck getitdone',''],
+ ['iCvmsMzlF7o','The Power of Vulnerability','Bren\u00e9 Brown','TED','c','t','grateful lowconf sad',''],
+ ['Ks-_Mh1QhMc','Your Body Language May Shape Who You Are','Amy Cuddy','TED','c','t','lowconf badass anxious',''],
+ ['H14bBuluwB8','Grit: The Power of Passion and Perseverance','Angela Duckworth','TED','c','q','determined getitdone challenged',''],
+ ['Lp7E973zozc','How to Stop Screwing Yourself Over','Mel Robbins','TEDx Talks','c','t','procrastinating stuck getitdone fresh',''],
+ ['SHKzH6zR8xE','Don\u2019t Give Up, Don\u2019t Ever Give Up','Jim Valvano','ESPN','c','q','defeated sad grateful hyped',''],
+ ['UF8uR6Z6KLc','Stanford Commencement Address','Steve Jobs','Stanford','c','t','lost fresh grateful excited',''],
+ ['pxBQLFLei70','Make Your Bed: UT Austin Commencement','Admiral William McRaven','Texas Exes','c','t','getitdone determined challenged procrastinating',''],
+ ['wJe40l2waxs','Barnard Commencement: Be the Wolf','Abby Wambach','Barnard College','c','t','badass hyped lowconf excited',''],
+ ['hW1Ie1q4e-8','This Speech Will Change Your Life','Inky Johnson','Meaning Matters','c','t','defeated determined grateful',''],
+ ['5fsm-QbN9r8','Secrets to Success, Part 1','Eric Thomas','Eric Thomas','c','t','hyped determined getitdone',''],
+ ['nDwD-11RHpw','It\u2019s Possible','Les Brown','Vast Catalyst','c','t','stuck hyped excited',''],
+ ['g2l2sudyy64','The Mamba Mentality and Finding Your Passion','Kobe Bryant','Daniel Hopper','c','t','badass hyped determined',''],
+ ["X4nGU4DZUwE", "You Owe It to You in 2026", "David Goggins", "Motiversity", "c", "q", "badass determined getitdone stuck", "e"],
+ ["Cw0hZQ8Na_Y", "Get Up and Get It Done", "David Goggins", "Motiversity", "c", "q", "badass determined getitdone stuck", "e"],
+ ["RXGekk4pfbU", "Outwork Everyone Else", "David Goggins", "Motiversity", "c", "q", "badass determined getitdone stuck", "e"],
+ ["mme54bfmixk", "David Goggins Goes Viral on Live TV", "David Goggins", "Just Built Different", "c", "t", "badass determined getitdone stuck", "e"],
+ ["PRVsVhGAEB4", "Discipline Your Mind to Find Peace", "David Goggins", "Mind Motivation Coaching", "c", "q", "stressed procrastinating badass determined", "e"],
+ ["-246Dj5-QKc", "Be Consistent", "David Goggins", "Empower Minds", "c", "q", "badass determined getitdone stuck", "e"],
+ ["Ipm6V_tOFHc", "Kill That Weak Version of Yourself", "David Goggins", "Motiversity", "c", "q", "badass determined getitdone stuck", "e"],
+ ["5j3S2ZuiJfc", "Get Up and Get It Done in 2025", "David Goggins", "Motiversity", "c", "q", "badass determined getitdone stuck", "e"],
+ ["WK5ET-pQtxA", "STAY HARD - Advice on Motivation and Life", "David Goggins", "Extreme Mindset", "c", "q", "challenged badass determined getitdone", "e"],
+ ["QS2gSyrhJMo", "Agnes Scott College Commencement", "Oprah Winfrey", "Agnes Scott College", "c", "t", "lost grateful fresh lowconf", ""],
+ ["Xt9pqLZ6JHo", "Tennessee State University Commencement", "Oprah Winfrey", "KPRC 2 Click2Houston", "c", "t", "lost grateful fresh lowconf", ""],
+ ["epkbQR9HtKk", "Harvard Commencement Speech", "Oprah Winfrey", "Levo League", "c", "t", "lost grateful fresh lowconf", ""],
+ ["2Ok_KYFWuKs", "USC Annenberg Commencement 2018", "Oprah Winfrey", "USC Annenberg", "c", "t", "lost grateful fresh lowconf", ""],
+ ["mSiKn7mgGxE", "Stanford Class of 2008 (Highlights)", "Oprah Winfrey", "Stanford", "c", "t", "lost grateful fresh lowconf", ""],
+ ["nSOY7mHfxHM", "Your Life Is Always Speaking to You", "Oprah Winfrey", "OWN", "c", "t", "lost grateful fresh lowconf", ""],
+ ["ZwS6ye5Pn0Y", "Harvard Commencement", "Oprah Winfrey", "Associated Press", "c", "t", "lost grateful fresh lowconf", ""],
+ ["GV6UvUwkp_E", "You Gotta Be Hungry!", "Les Brown", "Boost Your Life", "c", "q", "determined stuck defeated lowconf", ""],
+ ["e2qyWXtXuX0", "You Gotta Be Hungry - His Greatest Speech", "Les Brown", "David Jones", "c", "t", "determined stuck defeated lowconf", ""],
+ ["CE6joBeto6I", "It's Not Over Until You Win!", "Les Brown", "Les Brown", "c", "t", "stuck defeated lowconf hyped", ""],
+ ["MhfB0F38Q90", "It's Not Over Until I Win!", "Les Brown", "ICSEntertainment", "c", "t", "stuck defeated lowconf hyped", ""],
+ ["75zPMcp3XKg", "It's Not Over Until You Win! Your Dream Is Possible", "Les Brown", "Kendrick Hudson", "c", "q", "excited stuck defeated lowconf", ""],
+ ["gXuSMjrx_e8", "It's Possible (Les Brown's Greatest Hits)", "Les Brown", "Les Brown", "c", "t", "excited stuck defeated lowconf", ""],
+ ["VRZMm0ood-M", "Push Yourself, Make It Happen", "Eric Thomas", "Motiversity", "c", "q", "grateful hyped determined getitdone", ""],
+ ["yhsSG6_zrUU", "The Push to Greatness", "Eric Thomas", "Eric Thomas", "c", "t", "hyped determined getitdone challenged", ""],
+ ["4RGqa6V6kVw", "Become Mentally Tough", "Eric Thomas", "MotivationHub", "c", "q", "badass hyped determined getitdone", ""],
+ ["T0mjs9t616s", "Reset, Restart and Refocus", "Eric Thomas", "Motiversity", "c", "q", "fresh overwhelmed hyped determined", ""],
+ ["UYgQAn3G9GM", "It's Time to Focus and Value Yourself", "Eric Thomas", "Motiversity", "c", "q", "lowconf overwhelmed hyped determined", ""],
+ ["BYATQ8yRhQ4", "You Against You", "Eric Thomas", "Motiversity", "c", "q", "hyped determined getitdone challenged", ""],
+ ["m1_srBIyjaQ", "You Will Not Outwork Me", "Eric Thomas", "Motiversity", "c", "q", "hyped determined getitdone challenged", ""],
+ ["zAkzeV1yzt0", "How Bad Do You Want to Be Successful?", "Eric Thomas", "7 Eagle Group", "c", "t", "hyped determined getitdone challenged", ""],
+ ["YQ03T4LowwM", "TGIM: Allergic to Average", "Eric Thomas", "Eric Thomas", "c", "t", "hyped determined getitdone challenged", ""],
+ ["8hUTeZpVdGw", "20 Minutes of Life-Changing Advice", "Tony Robbins", "MotivationHub", "c", "t", "stuck overwhelmed fresh", ""],
+ ["JWAhu26ADdU", "Nobody Can Destroy You If You Won't Let Them", "Tony Robbins", "PeakFuel Success Network", "c", "t", "stuck overwhelmed fresh", ""],
+ ["tXEcLLA2BMA", "Discipline Will Set You Free", "Jocko Willink", "Inspire With Selva", "c", "q", "procrastinating getitdone stuck", "e"],
+ ["GNEEsKbbcDA", "Discipline Is the Key to Freedom", "Jocko Willink", "Motivation2Grind", "c", "q", "procrastinating getitdone stuck", "e"],
+ ["3nZ-LmxUC2g", "Discipline Equals Freedom", "Jocko Willink", "CNBC Make It", "c", "t", "procrastinating getitdone stuck", "e"],
+ ["98X5qTTTSbw", "Discipline Equals Freedom (Royal Avira)", "Jocko Willink", "Royal Avira", "c", "q", "procrastinating getitdone stuck", "e"],
+ ["pqB3TNzDt9s", "Watch This Everyday", "Andy Frisella", "MotivationHub", "c", "q", "getitdone procrastinating badass", "e"],
+ ["9dv6l8NvyoA", "Go All In", "Andy Frisella", "Be Visionary", "c", "q", "getitdone procrastinating badass", "e"],
+ ["35TN5yUeOzU", "Nobody Is Going to Believe in You", "Andy Frisella", "The Dailyer Me", "c", "q", "lowconf getitdone procrastinating badass", "e"],
+ ["xY-XFcJK7lQ", "Embrace the Pain", "Andy Frisella", "Be Visionary", "c", "q", "challenged getitdone procrastinating badass", "e"],
+ ["tj7utbR4rMc", "I Can Do It", "Lisa Nichols", "Motiversity", "c", "q", "lowconf sad fresh", ""],
+ ["egUJJcB5hoA", "You Are Enough", "Lisa Nichols", "Motiversity", "c", "q", "lowconf sad fresh", ""],
+ ["NA3YxM4KTgc", "What Are You Willing to Do to Achieve Your Dream?", "Lisa Nichols", "Mindvalley Talks", "c", "t", "excited lowconf sad fresh", ""],
+ ["dZJzVqGxAs4", "10 Minutes to Start Your Day Right", "Lisa Nichols", "MotivationHub", "c", "q", "lowconf sad fresh", ""],
+ ["40LXbK94lxY", "Step Into Your Life Purpose", "Lisa Nichols", "Mindvalley", "c", "t", "lost lowconf sad fresh", ""],
+ ["g8pgUGx7Pkw", "Be Perfect in Your Imperfection", "Lisa Nichols", "Goalcast", "c", "q", "lowconf sad fresh", ""],
+ ["d1aFGjCgm4Q", "The Most Eye-Opening 20 Minutes of Your Life", "Mel Robbins", "MotiversityWomen", "c", "t", "procrastinating anxious stuck", ""],
+ ["XWxKXpwwvz8", "Be That MF", "Motiversity mix", "Motiversity", "c", "q", "hyped determined getitdone", "e"],
+ ["2gvYaLE0CPQ", "It's Supposed to Be Hard 2.0", "Motiversity mix", "Motiversity", "c", "q", "challenged hyped determined getitdone", "e"],
+ ["8U7TcyOkqjc", "Be That Guy 2.0", "Motiversity mix", "Motiversity", "c", "q", "hyped determined getitdone", "e"],
+ ["ft_DXwgUXB0", "Self Discipline", "Will Smith", "Motiversity", "c", "q", "getitdone procrastinating anxious excited", ""],
+ ["CLXjUOMv6E4", "Lock the F*ck in for 2026", "Motiversity mix", "Motiversity", "c", "q", "hyped determined getitdone", "e"],
+ ["YAa-to_Xqd4", "I Will Not Quit", "Ben Lionel Scott", "Ben Lionel Motivation", "c", "q", "burntout defeated determined stuck", ""],
+ ["vUSJLoVydDM", "No Excuses", "Ben Lionel Scott", "Motivation United", "c", "q", "defeated determined stuck", ""],
+ ["mivLsyS-5ww", "It's Not Over Until I Win", "Ben Lionel Scott", "YT Motivation Hub", "c", "q", "hyped defeated determined stuck", ""],
+ ["69gdYzgbzNM", "Attitude Is Everything", "Ben Lionel Scott", "Alpha Motivation", "c", "q", "defeated determined stuck", ""],
+ ["QdkdTN8iLVY", "Prove Them Wrong", "Ben Lionel Scott", "Ben Lionel Motivation", "c", "q", "defeated determined stuck", ""],
+ ["6dtPka6xUSM", "Get Up and Get It Done", "Ben Lionel Scott", "Ben Lionel Scott", "c", "q", "getitdone defeated determined stuck", ""],
+ ["xOvts_DTrlA", "The Warrior Mentality", "Fearless Motivation", "Team Fearless", "c", "q", "challenged determined defeated", ""],
+ ["Qsa2BbtOq3o", "Fear Will Not Stop Me", "Fearless Motivation", "Team Fearless", "c", "q", "anxious challenged determined defeated", ""],
+ ["Z7Bfm6QQeEw", "I Made It", "Fearless Motivation", "Team Fearless", "c", "q", "challenged determined defeated", ""],
+ ["MvsVDbYjWas", "Win at All Costs", "Fearless Motivation", "Team Fearless", "c", "q", "hyped challenged determined defeated", ""],
+ ["nA6EemoFjP4", "Discipline", "Fearless Motivation", "Team Fearless", "c", "q", "getitdone procrastinating challenged determined", ""],
+ ["OeCciSWs9Gs", "Starting Over", "Minority Media mix", "Minority Media", "c", "q", "fresh hyped determined getitdone", ""],
+ ["xLedU39S3Ys", "Freedom", "Fearless Motivation", "Team Fearless", "c", "q", "challenged determined defeated", ""],
+ ["cqEfnDgTris", "Why You Should Never Give Up", "Andy Henriquez", "Goalcast", "c", "q", "burntout defeated stuck", ""],
+ ["o2WYxHslo4c", "Find Your True Purpose in Life", "Will Smith", "Goalcast", "c", "q", "lost anxious excited fresh", ""],
+ ["3gh9sLsU3XY", "Achieving Your Dreams", "Shawn Harper", "Goalcast", "c", "q", "excited lowconf determined", ""],
+ ["L6Dnmz-TRx8", "Motivational Speech to Overcome All Obstacles", "CT Fletcher", "Goalcast", "c", "q", "badass hyped determined", "e"],
+ ["zw92TlnysPA", "When Life Knocks You Down", "Goalcast mix", "Goalcast", "c", "q", "hyped determined getitdone", ""],
+ ["e3FfL46OzYI", "Denzel Washington's Life Advice", "Denzel Washington", "Motivation Madness", "c", "q", "lowconf determined lost", ""],
+ ["Ko09F7op8ic", "Fall Forward", "Denzel Washington", "Weekly Motivation", "c", "q", "lowconf determined lost", ""],
+ ["z0DRkS2F1MU", "FALL FORWARD - Epic Motivational Speech", "Denzel Washington", "Francis Kumah", "c", "q", "lowconf determined lost", ""],
+ ["ZC4eWrzxIqw", "I'm Going to Win", "Denzel Washington", "Motiversity", "c", "q", "hyped lowconf determined lost", ""],
+ ["Eg0mxPXIpLY", "Mamba Out: Farewell Speech After His Last Game", "Kobe Bryant", "NBA on ESPN", "c", "t", "badass determined getitdone hyped", ""],
+ ["xd-9D3GzUpo", "Mamba Mentality", "Kobe Bryant", "Motiversity", "c", "q", "badass determined getitdone hyped", ""],
+ ["n3pxkcInkTs", "Kobe Bryant's Greatest Speech 2.0", "Kobe Bryant", "Alpha Mentors", "c", "q", "badass determined getitdone hyped", ""],
+ ["ScR6aaXdNb8", "Rest at the End, Not in the Middle", "Kobe Bryant", "T-UP Motivation", "c", "q", "badass determined getitdone hyped", ""],
+ ["V80-gPkpH6M", "MIU Commencement Address 2014", "Jim Carrey", "Maharishi International University", "c", "t", "lost anxious fresh", ""],
+ ["IztgPb-53hI", "Special Olympics Opening Ceremonies", "Michelle Obama", "Roamancing Travel", "c", "t", "lowconf determined", ""],
+ ["-Z-mAESgnzI", "Barnard College Commencement", "Viola Davis", "Good Morning America", "c", "t", "lowconf sad grateful", ""],
+ ["YHTXbGG68T8", "Oscars Acceptance Speech for Fences", "Viola Davis", "ABC News", "c", "t", "lowconf sad grateful", ""],
+ ["Na45LstQkRI", "Owning Your Past", "Viola Davis", "Goalcast", "c", "q", "lowconf sad grateful", ""],
+ ["kSxg353ZP4Q", "University of Houston Speech", "Matthew McConaughey", "Max M Power", "c", "t", "lost grateful fresh", ""],
+ ["yngJYvfroZA", "The 6 Rules of Success", "Arnold Schwarzenegger", "The Art Of Personal Growth", "c", "q", "determined excited fresh", ""],
+ ["XHf7thOKwFQ", "From NFL Prospect to Paralyzed", "Inky Johnson", "Meaning Matters", "c", "t", "defeated grateful determined sad", ""],
+ ["45Q6njoQbB0", "Never Forget Why You Started", "Inky Johnson", "Dissolve Matrix", "c", "q", "defeated grateful determined sad", ""],
+ ["wWR1ZXdeplQ", "Built in the Dark", "Inky Johnson", "Dissolve Matrix", "c", "q", "defeated grateful determined sad", ""],
+ ["f2Lo854PqFQ", "Say Yes to Everything? Keynote", "Inky Johnson", "Sales Transformation Group", "c", "t", "defeated grateful determined sad", ""],
+ ["VCjPa8O4n9E", "It's Not Just About You", "Inky Johnson", "MotivTalk", "c", "q", "defeated grateful determined sad", ""],
+ ["L4HJUw9c6aI", "When Life Hurts", "Inky Johnson", "Motiversity", "c", "q", "defeated grateful determined sad", ""],
+ ["KozdpqfNNR4", "If You're Not Desperate You're Broke", "Ed Mylett", "Ed Mylett", "c", "t", "determined lowconf hyped", ""],
+ ["8sfQLOA42NU", "Become Obsessed", "Ed Mylett", "Motiversity", "c", "q", "getitdone determined lowconf hyped", ""],
+ ["tPuO4xnyhWI", "Do You Really Believe in Yourself?", "Ed Mylett", "Ed Mylett", "c", "t", "determined lowconf hyped", ""],
+ ["s4kYj5vz4v0", "Stay Focused", "Ed Mylett", "Motivate 365", "c", "q", "getitdone overwhelmed determined lowconf", ""],
+ ["zCstKcTLNqQ", "Be Relentless", "Tim Grover", "Searching Lives", "c", "q", "badass determined challenged", "e"],
+ ["dRapsNhDqg8", "Being Relentless (Full Talk)", "Tim Grover", "Martha's Vineyard Productions", "c", "t", "badass determined challenged", "e"],
+ ["sMUQ16aoG0c", "What It Really Takes to Win", "Tim Grover", "Evan Carmichael", "c", "t", "hyped badass determined challenged", "e"],
+ ["3bYDi9wNTac", "It Takes Everything You've Got", "Tim Grover and Kobe Bryant", "Motiversity", "c", "q", "badass determined hyped", "e"],
+ ["ff045-5HzCg", "Willpower", "CT Fletcher", "Rewsoul", "c", "q", "badass hyped determined", "e"],
+ ["i1aPmrGax94", "ISYMFS", "CT Fletcher", "Gainsthetics Motivation", "c", "q", "badass hyped determined", "e"],
+ ["UqCUIfSnx4c", "Will Power", "CT Fletcher", "Gainsthetics Motivation", "c", "q", "badass hyped determined", "e"],
+ ["E4_Cj1pdclQ", "F*ck Average!", "CT Fletcher", "Meech", "c", "q", "badass hyped determined", "e"],
+ ["hWF5b20qjA0", "I Am the One", "CT Fletcher", "Menace Motivation", "c", "q", "badass hyped determined", "e"],
+ ["Wtghl0FfWQQ", "Do Hard Things Every Day", "Coach Pain", "Motiversity", "c", "q", "challenged hyped determined getitdone", "e"],
+ ["6rwKFv8A3lw", "Wake Up, Train, Sleep, Repeat", "Coach Pain", "Motiversity", "c", "q", "hyped determined getitdone", "e"],
+ ["8OMSEMiqi4s", "Pain Is My Passion", "Coach Pain", "Motiversity", "c", "q", "challenged hyped determined getitdone", "e"],
+ ["ugbHJUNyklI", "Don't Quit", "Coach Pain", "Coach Pain", "c", "q", "burntout defeated hyped determined", "e"],
+ ["2UDrYX_XR6I", "Jump to Success", "Steve Harvey", "Inspired Life HQ", "c", "q", "stuck excited fresh", ""],
+ ["XoERF5qfKXM", "Jump", "Steve Harvey", "Hustle Mindsets", "c", "q", "stuck excited fresh", ""],
+ ["yVbXSwKJLGU", "How to Get Whatever You Want", "Jim Rohn", "Motiversity", "c", "q", "procrastinating getitdone lost", ""],
+ ["YT9y5PgN_Aw", "Don't Waste Your Life", "Jim Rohn", "Mind Motivation Coaching", "c", "q", "procrastinating getitdone lost", ""],
+ ["_N_UUD9pv9c", "Time to Get It Done", "Jim Rohn", "Mind Motivation Coaching", "c", "q", "procrastinating getitdone lost", ""],
+ ["HeK7RUuC1UU", "Retirement Speech", "Serena Williams", "NowThis Impact", "c", "t", "badass lowconf", ""],
+ ["3sAckI5Ldyw", "Still I Rise", "Serena Williams and Maya Angelou", "ZindaStudios", "c", "q", "lowconf badass sad", ""],
+ ["jUzxY3rgbkI", "Will Smith's Life Advice Will Change You", "Will Smith", "MotivationHub", "c", "q", "anxious excited fresh", ""],
+ ["m0xijHHvN2I", "What Lies on the Other Side of Fear", "Will Smith", "Goalcast", "c", "q", "anxious excited fresh", ""],
+ ["yO2BdGDI1kY", "Skydiving: Fear", "Will Smith", "Inspiring Brain", "c", "t", "anxious excited fresh", ""],
+ ["VslICbRwhP4", "Why You Should Never Quit", "Chadd Wright", "Storytelling Phoenix", "c", "q", "defeated burntout determined", ""],
+ ["HqFLiM6L3nM", "The Words You Speak Matter", "Jesse Itzler", "Cody Askins", "c", "t", "excited fresh", ""],
+ ["Avyyn_-jcZs", "Motivation in Life's Difficult Times", "Joyce Meyer", "TBN", "f", "s", "burntout sad", ""],
+ ["tl5xifrTeus", "Stop Limiting What God Can Do", "Joyce Meyer", "Joyce Meyer Ministries", "f", "s", "burntout sad", ""],
+ ["bnVEY775O_8", "Stir Up Your Hope", "Joyce Meyer", "Joyce Meyer Ministries", "f", "s", "burntout sad", ""],
+ ["9e-N0ACaxmY", "It's Your Time to Rise Above Every Challenge", "Tony Evans", "Tony Evans", "f", "s", "challenged defeated", ""],
+ ["ou_8mINZUdw", "Trusting God When Life Seems Unfair", "Tony Evans", "Tony Evans", "f", "s", "sad challenged defeated", ""],
+ ["LpERn9OQW84", "God's Truth About Your Identity", "Tony Evans", "Tony Evans", "f", "s", "lowconf challenged defeated", ""],
+ ["jftUZtzYCHQ", "The Question to Ask When Your Job Is Damaging Your Spirit", "Oprah Winfrey", "OWN", "c", "t", "lost grateful fresh lowconf", ""],
+ ["fis_Oqw1k6Y", "The One Thing We All Yearn for in Life", "Oprah Winfrey", "OWN", "c", "t", "lost grateful fresh lowconf", ""],
+ ["VPfbXATmAgo", "You Become What You Believe", "Oprah Winfrey", "OWN", "c", "t", "lost grateful fresh lowconf", ""],
+ ["zZDrKXapFuM", "The Power of Believing", "Simone Biles", "DWS News", "c", "t", "anxious burntout lowconf", ""],
+ ["kK4CgmYO0RY", "Laureus Award Speech on Mental Health", "Simone Biles", "Diario AS", "c", "t", "anxious burntout lowconf", ""],
+ ["thDFWbvJTjs", "Courage Starts With Showing Up", "Brené Brown", "ImSa Inspire", "c", "t", "lowconf sad anxious", ""],
+ ["obkG89dN9p0", "Courage", "Eddie Pinero", "Eddie Pinero", "c", "q", "anxious challenged", ""],
+ ["RoxPwy1UsF8", "You Need to Be Tough", "Nick Saban", "Storytelling Phoenix", "c", "q", "challenged determined", ""],
+ ["gFa8iuI4uTg", "Can't Hold Me Back", "Billy Alsbrooks", "Motiversity", "c", "q", "hyped stuck defeated", ""],
+ ["hpCbWcEljV4", "Champion Mentality", "Billy Alsbrooks", "Motiversity", "c", "q", "hyped stuck defeated", ""],
+ ["qbhtpCJ6Itc", "Unstoppable", "Billy Alsbrooks", "Billy Alsbrooks", "c", "q", "hyped stuck defeated", ""],
+ ["jHnX-nMl59U", "No Excuses, Get It Done", "Jocko Willink", "Motiversity", "c", "q", "procrastinating getitdone stuck", "e"],
+ ["zR9tgGlZn48", "It Doesn't Get Easier, You Get Stronger", "Motiversity mix", "Motiversity", "c", "q", "hyped determined getitdone", "e"],
+ ["181nmyka4UY", "Discipline Yourself Every Day", "William Hollis", "Motiversity", "c", "q", "procrastinating getitdone", ""],
+ ["3_BxvtbsOfI", "You Must Discipline Yourself Every Day", "David Goggins", "Mind Motivation Coaching", "c", "q", "procrastinating badass determined getitdone", "e"],
+ ["lM2ollr-O3E", "Discipline Yourself Every Day", "Jordan Peterson", "MotivationHub", "c", "q", "procrastinating lost getitdone", ""],
+ ["W_i_4cEBLyU", "Making Things Happen in Your Life", "Oprah Winfrey", "OWN", "c", "t", "lost grateful fresh lowconf", ""],
+ ["iZ5-tmzhfFU", "Colorado College Commencement", "Oprah Winfrey", "Bloomberg News", "c", "t", "lost grateful fresh lowconf", ""],
+ ["LIYj3eUq_ns", "It's Possible (1 hour speech)", "Les Brown", "Motivation Tapes", "c", "t", "excited stuck defeated lowconf", ""],
+ ["d60yrAMoweo", "The Power List", "Andy Frisella", "Be Visionary", "c", "q", "getitdone procrastinating badass", "e"],
+ ["wPsyX4IdayM", "We Are the Wolves", "Abby Wambach", "Good Morning America", "c", "t", "badass hyped lowconf", ""],
+ ["UhBstqd-u5g", "The Mamba Mentality (compilation)", "Kobe Bryant", "Outcast Motivation", "c", "q", "badass determined getitdone hyped", ""],
+ ["WZl_zE6T7VI", "Walk in the Power of God in You", "Priscilla Shirer", "Women of Faith on TBN", "f", "s", "lost sad", ""],
+ ["4MOzsm4Yv9U", "Do You Feel Like You've Drifted from God?", "Priscilla Shirer", "TBN", "f", "s", "lost sad", ""],
+ ["DoYh-3JpGQE", "Stop Listening to the Enemy", "Sarah Jakes Roberts", "TBN", "f", "s", "anxious lowconf", ""],
+ ["6qEY3dCYeQs", "Faith Forged in Fire", "Christine Caine", "Christine Caine", "f", "s", "challenged burntout", ""],
+ ["4Eg_di-O8nM", "You Can Change the End", "Steven Furtick", "Elevation Church", "f", "s", "fresh anxious challenged", ""],
+ ["rtkS_8VWfB0", "This Is Bigger Than Them", "Steven Furtick", "Elevation Church", "f", "s", "anxious challenged", ""],
+ ["5ro71_ffCK8", "I Will Win", "Muhammad Ali", "Motiversity", "c", "q", "badass hyped lowconf", ""],
+ ["06GL3jj3Qis", "Dream Big", "Muhammad Ali", "The Champion's Mindset", "c", "q", "excited badass hyped lowconf", ""],
+ ["h6sc1m1wfZo", "Motivational Speeches to Jason Kelce, The Rock and More", "Deion Sanders", "The Tonight Show Starring Jimmy Fallon", "c", "t", "badass lowconf excited", ""],
+ ["VXDlMQESS2E", "Do You Believe?", "Deion Sanders", "Sport Trending", "c", "q", "badass lowconf excited", ""],
+ ["f5bPmpdmt8c", "I Don't Have Bad Days", "Deion Sanders", "DJ Lil Walt", "c", "q", "badass lowconf excited", ""],
+ ["vCIu7Ja_TE0", "Simon Sinek's Advice Will Leave You Speechless 2.0", "Simon Sinek", "Alpha Mentors", "c", "q", "lost stuck", ""],
+ ["rS7twEbgmx0", "What the World Needs", "Jay Shetty", "Motivation Madness", "c", "q", "overwhelmed stressed anxious lost", ""],
+ ["TrdpcCYYcLs", "You Need to Hear This", "Jay Shetty", "Know Your Brain", "c", "q", "overwhelmed stressed anxious lost", ""],
+ ["X3J8J-ZF7iQ", "How to Overcome Mediocrity and Achieve Greatness", "Nick Saban", "Storytelling Phoenix", "c", "q", "challenged determined", ""],
+ ["KjFLVnX7e2g", "How to Deal With Pressure in Life", "Jay Shetty", "Actualized Wisdom", "c", "q", "overwhelmed stressed anxious lost", ""],
+ ["Bq8Li2pzHCM", "Watch This Every Day", "Michelle Obama", "Motivation Mentors", "c", "q", "lowconf determined", ""],
+ ["hkaiQjpiKn0", "The Rock Motivational Speech", "Dwayne Johnson", "BenShapiro32", "c", "t", "determined hyped excited", ""],
+ ["kpiWT737Tcw", "The Speech That Broke the Internet", "Dwayne Johnson", "Success Library", "c", "q", "determined hyped excited", ""],
+ ["8xMPpeI04Fc", "13 Truths to Live By", "Matthew McConaughey", "Albert Ramirez", "c", "t", "lost grateful fresh", ""],
+ ["0lowJxOcd1s", "You Got to Be Hungry", "Les Brown", "Les Brown", "c", "t", "determined stuck defeated lowconf", ""],
+ ["KqcI82JWNlY", "The Secret to Unlocking Your Talent", "Deion Sanders", "Storytelling Phoenix", "c", "q", "badass lowconf excited", ""],
+ ["IPfBu2Pu--Y", "Where Does It Go?", "Robert Madu", "Social Dallas", "f", "s", "stressed lost", ""],
+ ["fh9FobCK2dg", "What to Do When Church Don't Work", "T.D. Jakes", "The Potter's House", "f", "s", "lowconf lost", ""],
+ ["L_4XpW109P8", "This Is Why You Are Lonely", "Levi Lusko", "Fresh Life Church", "f", "s", "sad", ""],
+ ["lqXu9lxT9dw", "The Power to Change", "Craig Groeschel", "Red Rocks Church", "f", "s", "stuck fresh", ""],
+ ["8FwrKMZGgqM", "The Blueprint for Breaking Through", "Billy Alsbrooks", "Billy Alsbrooks", "c", "q", "hyped stuck defeated", ""],
+ ["Ta3IxnOcYGg", "It's Not Over Until I Win", "Les Brown", "VeeroesQuotes", "c", "q", "stuck defeated lowconf hyped", ""],
+ ["yE8asv6BZzo", "Stay Hard: Talk on Confidence", "David Goggins", "BettermentTrail", "c", "q", "challenged lowconf badass determined", "e"],
+ ["AmcGTRdXZeE", "I Will Win 2.0", "Motiversity mix", "Motiversity", "c", "q", "hyped determined getitdone", "e"],
+ // weekly additions go below this line: [id, title, speaker, channel, f|c, q|t|s, moods, e or '', date added]
+].map(([yt,title,sp,ch,k,len,m,e,added])=>({yt,title,sp,ch,k,len,e:!!e,moods:m.split(' '),added:added||LAUNCH}));
+const BY=Object.fromEntries(T.map(t=>[t.yt,t]));
+const LEN={q:'Quick hit',t:'Talk',s:'Sermon'};
+
+// seeded shuffle so each day's mixes feel fresh but stay steady through the day
+const daySeed=(()=>{const d=new Date();return d.getFullYear()*1000+d.getMonth()*40+d.getDate()})();
+function seeded(arr,seed){const a=[...arr];let x=seed||1;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// keep faith to about one in three so no list is all sermons
+function mix(ts,seed){const c=seeded(ts.filter(t=>t.k==='c'),seed),f=seeded(ts.filter(t=>t.k==='f'),seed+7),out=[];
+ while(c.length||f.length){if(c.length)out.push(c.shift());if(c.length)out.push(c.shift());if(f.length)out.push(f.shift())}return out}
+const has=(t,ms)=>ms.some(m=>t.moods.includes(m));
+const MOMENTS=[
+ {id:'morning',name:'Before 8 AM',sub:'Study hour fuel',c:['#ffb627','#e8590c'],pick:()=>T.filter(t=>has(t,['fresh','determined','grateful'])&&t.len!=='s')},
+ {id:'workout',name:'Pre-workout',sub:'Lace up and go',c:['#ff3d6e','#8e0f3b'],pick:()=>T.filter(t=>has(t,['hyped','badass'])&&t.len==='q')},
+ {id:'trash',name:'Trash talk',sub:'Explicit. No feelings spared',c:['#2b2327','#000000'],pick:()=>T.filter(t=>t.e)},
+ {id:'car',name:'In the car',sub:'Between calls and pickups',c:['#2fa39b','#14504d'],pick:()=>T.filter(t=>t.len!=='q')},
+ {id:'study',name:'Study time',sub:'Stop putting it off',c:['#4c8fd8','#1d3e6b'],pick:()=>T.filter(t=>has(t,['procrastinating','getitdone']))},
+ {id:'sunday',name:'Sunday reset',sub:'Before youth ministry',c:['#d9a35c','#7a4c1a'],pick:()=>T.filter(t=>t.k==='f'),faith:true}
+];
+const WOMEN=['Oprah Winfrey','Lisa Nichols','Mel Robbins','Viola Davis','Michelle Obama','Serena Williams','Serena Williams and Maya Angelou','Simone Biles','Abby Wambach','Bren\u00e9 Brown','Amy Cuddy','Angela Duckworth','Priscilla Shirer','Sarah Jakes Roberts','Christine Caine','Joyce Meyer'];
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const SPEAKERS=(()=>{const m={};T.forEach(t=>{(m[t.sp]=m[t.sp]||[]).push(t)});return Object.entries(m).map(([name,ts])=>({name,id:slug(name),ts})).sort((a,b)=>b.ts.length-a.ts.length||a.name.localeCompare(b.name))})();
+
+// can talks play inside the page? Not inside a claude.ai preview, which blocks other sites' players.
+const EMBED=location.protocol==='https:'&&!/claude/i.test(location.hostname)&&!/claude/i.test(document.referrer);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=t=>'https://www.youtube.com/watch?v='+encodeURIComponent(t.yt);
+const ini=s=>s.replace(/ mix$/,'').replace(/[^A-Za-z .]/g,'').split(/[ .]+/).filter(Boolean).filter(w=>!/^(Admiral|William|and)$/.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+
+// saved data lives in this browser
+const KEY='rally.v1';
+let S={saved:[],recent:[],wins:[],clean:false,heard:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S={...S,...d}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.heard)S.heard={};
+const DAY=864e5,today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+// a talk counts as heard for 30 days, then it can come back to the top
+const heardLately=t=>S.heard[t.yt]&&Date.now()-S.heard[t.yt]<30*DAY;
+const fresh=ts=>{const a=ts.filter(t=>!heardLately(t)),b=ts.filter(heardLately).sort((x,y)=>S.heard[x.yt]-S.heard[y.yt]);return a.concat(b)};
+const markHeard=t=>{S.heard[t.yt]=Date.now();S.recent=[t.yt,...S.recent.filter(x=>x!==t.yt)].slice(0,20);save()};
+const isNew=t=>t.added>LAUNCH&&(Date.parse(today())-Date.parse(t.added))<=14*DAY;
+
+const art=(t,cls='')=>{const m=M[t.moods[0]];const c=t.k==='f'?[m.c[0],'#2a0f1a']:t.e?['#2b2327','#000']:[m.c[0],m.c[1]];
+ return `<div class="art ${cls}" style="background:linear-gradient(150deg,${c[0]},${c[1]})" aria-hidden="true"><span class="ini">${esc(ini(t.sp))}</span><span class="tag">${t.k==='f'?'Faith':t.e?'Trash talk':'Pep talk'}</span></div>`};
+const E=t=>t.e?'<i class="ex" title="Explicit">E</i>':'';
+const row=(t,list)=>`<div class="trk">
+ <button class="meta" data-play="${esc(t.yt)}" data-list="${esc(list)}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(t,'sm')}<div><b>${E(t)}${esc(t.title)}</b><span>${isNew(t)?'New · ':''}${esc(t.sp)} · ${LEN[t.len]}${heardLately(t)?' · Heard':''}</span></div></button>
+ <div class="acts"><button data-save="${esc(t.yt)}" class="${S.saved.includes(t.yt)?'on':''}" aria-label="Save ${esc(t.title)}" aria-pressed="${S.saved.includes(t.yt)}">${ic.heart}</button><button data-share="${esc(t.yt)}" aria-label="Share ${esc(t.title)}">${ic.share}</button></div>
+</div>`;
+const list=(ts,key)=>ts.length?`<div class="list">${ts.map(t=>row(t,key)).join('')}</div>`:`<p class="empty">${S.clean?'Nothing clean here yet. Turn off Clean only to see the rest.':'Nothing here yet.'}</p>`;
+const tile=(t,key)=>`<button class="tile" data-play="${esc(t.yt)}" data-list="${esc(key)}">${art(t)}<b>${E(t)}${esc(t.title)}</b><span>${esc(t.sp)}</span></button>`;
+const clean=ts=>S.clean?ts.filter(t=>!t.e):ts;
+const moodBtn=m=>`<a class="mood" href="#mood-${m.id}" style="background:linear-gradient(140deg,${m.c[0]},${m.c[1]})">${esc(m.name)}<small>${clean(T.filter(t=>t.moods.includes(m.id))).length} talks</small></a>`;
+
+// list keys tell the player what queue to use
+function queueFor(key){
+ if(key.startsWith('mood-')){const id=key.slice(5);return filt(clean(fresh(mix(T.filter(t=>t.moods.includes(id)),daySeed+id.length))))}
+ if(key.startsWith('moment-')){const x=MOMENTS.find(y=>'moment-'+y.id===key);if(!x)return[];const ts=x.pick();return fresh(clean(x.faith?seeded(ts,daySeed):mix(ts,daySeed))).slice(0,x.id==='trash'?60:15)}
+ if(key.startsWith('speaker-')){const s=SPEAKERS.find(y=>'speaker-'+y.id===key);return clean(s?fresh(s.ts):[])}
+ if(key==='faith')return filt(clean(fresh(seeded(T.filter(t=>t.k==='f'),daySeed))));
+ if(key==='new')return clean(T.filter(isNew));
+ if(key==='pep')return filt(clean(fresh(seeded(T.filter(t=>t.k==='c'),daySeed))));
+ if(key==='women')return clean(fresh(mix(T.filter(t=>WOMEN.includes(t.sp)),daySeed)));
+ if(key==='all')return filt(clean(T));
+ if(key==='saved')return S.saved.map(i=>BY[i]).filter(Boolean);
+ if(key==='recent')return S.recent.map(i=>BY[i]).filter(Boolean);
+ if(key==='search')return clean(found());
+ return clean(T);
+}
+let F={k:'all',len:'all'},Q='';
+const filt=ts=>ts.filter(t=>(F.k==='all'||t.k===F.k)&&(F.len==='all'||t.len===F.len));
+const found=()=>{const q=Q.trim().toLowerCase();return q?T.filter(t=>(t.title+' '+t.sp+' '+t.ch+' '+t.moods.map(m=>M[m].name).join(' ')+(t.e?' explicit trash talk':'')+(t.k==='f'?' faith sermon':'')).toLowerCase().includes(q)):[]};
+
+function verseToday(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return MOODS[n%MOODS.length]}
+function hello(){const h=new Date().getHours(),n=(S.name||'').trim();return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+n:'')}
+const shelf=(title,key,href,n=12)=>{const ts=queueFor(key).slice(0,n);return ts.length?`<section><div class="sec-h"><h2>${title}</h2>${href?`<a href="#${href}">See all</a>`:''}</div><div class="row">${ts.map(t=>tile(t,key)).join('')}</div></section>`:''};
+const cleanBtn=()=>`<button class="chip" data-clean aria-pressed="${S.clean}">Clean only</button>`;
+
+const V={};
+V.home=()=>{const w=verseToday();const rec=S.recent.map(i=>BY[i]).filter(Boolean).slice(0,10);
+ return `<div class="hero"><h1>${hello()}</h1><p>How are you feeling right now? Tap it and Rally builds the playlist. ${clean(T).filter(t=>!heardLately(t)).length} talks you haven't heard yet.</p></div>
+ <div class="moods">${MOODS.map(moodBtn).join('')}</div>
+ <section><div class="sec-h"><h2>Made for your moments</h2></div><div class="row">${MOMENTS.filter(x=>!(S.clean&&x.id==='trash')).map(x=>`<a class="moment" href="#moment-${x.id}" style="background:linear-gradient(140deg,${x.c[0]},${x.c[1]})"><span>${queueFor('moment-'+x.id).length} talks${x.id==='trash'?' · Explicit':''}</span><div><b>${esc(x.name)}</b><br><span>${esc(x.sub)}</span></div></a>`).join('')}</div></section>
+ <section class="word"><q>${esc(w.v[0])}</q><cite>${esc(w.v[1])}, KJV · Word for today</cite></section>
+ ${rec.length?`<section><div class="sec-h"><h2>Pick up again</h2></div><div class="row">${rec.map(t=>tile(t,'recent')).join('')}</div></section>`:''}
+ ${shelf('New this week','new')}
+ ${S.clean?'':shelf('Trash talk','moment-trash','moment-trash')}
+ ${shelf('Pep talks','pep','pep')}
+ ${shelf('Women who win','women','women')}
+ ${shelf('Faith shelf','faith','faith')}
+ <section><div class="sec-h"><h2>Speakers</h2><a href="#speakers">See all</a></div><div class="chips">${SPEAKERS.filter(s=>!/ mix$| and /.test(s.name)).slice(0,16).map(s=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#speaker-${s.id}">${esc(s.name)} · ${s.ts.length}</a>`).join('')}</div></section>
+ <section><a class="pill o" href="#all">Browse all ${clean(T).length} talks</a></section>
+ <section class="word"><div class="sec-h"><h2>Your wins</h2><a href="#library">Open</a></div><p style="margin:0;color:var(--mute)">${S.wins.length?`You've logged ${S.wins.length} win${S.wins.length>1?'s':''}. Play them back when confidence is low.`:'Write down what you get done. On a hard day, play your own wins back.'}</p><div class="chips"><button class="pill a" data-addwin>Add a win</button>${S.wins.length?'<button class="pill o" data-reel>Play my wins</button>':''}</div></section>`};
+V.moods=()=>`<div class="hero"><h1>Moods</h1><p>Every mood has a verse and a playlist that mixes pep talks with faith.</p></div><div class="chips">${cleanBtn()}</div><div class="moods" style="margin-top:12px">${MOODS.map(moodBtn).join('')}</div>`;
+const chips=(kinds=true)=>`${kinds?`<div class="chips" role="group" aria-label="Filter">${[['all','Everything'],['c','Pep talks'],['f','Faith']].map(([v,l])=>`<button class="chip" data-fk="${v}" aria-pressed="${F.k===v}">${l}</button>`).join('')}${cleanBtn()}</div>`:`<div class="chips">${cleanBtn()}</div>`}
+ <div class="chips" role="group" aria-label="Length">${[['all','Any length'],['q','Quick hits'],['t','Talks'],['s','Sermons']].map(([v,l])=>`<button class="chip" data-fl="${v}" aria-pressed="${F.len===v}">${l}</button>`).join('')}</div>`;
+function mhero(name,sub,c,key,v){return `<div class="mhero" style="background:linear-gradient(150deg,${c[0]},${c[1]});margin-inline:calc(50% - 50vw);padding-inline:max(18px,calc(50vw - 482px))">
+ <p style="margin:0 0 6px;opacity:.85;font-weight:600">${esc(sub)}</p><h1>${esc(name)}</h1>
+ ${v?`<q>${esc(v[0])}</q><cite>${esc(v[1])}, KJV</cite>`:''}
+ <div class="btns"><button class="pill w" data-playall="${esc(key)}">${ic.play}Play all</button><button class="pill g" data-shuffle="${esc(key)}">Shuffle</button></div></div>`}
+const count=key=>`<p class="empty" style="padding:6px 0 0">${queueFor(key).length} talks</p>`;
+V.mood=id=>{const m=M[id];if(!m)return V.home();const key='mood-'+id;
+ return mhero(m.name,'Feeling',m.c,key,m.v)+chips()+count(key)+list(queueFor(key),key)};
+V.moment=id=>{const x=MOMENTS.find(y=>y.id===id);if(!x)return V.home();const key='moment-'+id;return mhero(x.name,x.sub,x.c,key)+(x.id==='trash'?'':`<div class="chips">${cleanBtn()}</div>`)+list(queueFor(key),key)};
+V.faith=()=>mhero('Faith shelf','Sermons and teaching',['#b3122e','#2a0f1a'],'faith',['Thy word is a lamp unto my feet, and a light unto my path.','Psalm 119:105'])+list(queueFor('faith'),'faith');
+V.pep=()=>mhero('Pep talks','Athletes, coaches, legends and hype',['#ff5a3c','#6e1717'],'pep')+chips(false)+count('pep')+list(queueFor('pep'),'pep');
+V.women=()=>mhero('Women who win','Oprah, Serena, Simone, Lisa Nichols and more',['#ee7fa6','#a83a63'],'women')+list(queueFor('women'),'women');
+V.all=()=>`<div class="hero"><h1>All talks</h1></div>`+chips()+count('all')+list(queueFor('all'),'all');
+V.speakers=()=>`<div class="hero"><h1>Speakers</h1><p>${SPEAKERS.length} voices in Rally.</p></div><div class="list">${SPEAKERS.map(s=>`<a class="trk" style="text-decoration:none" href="#speaker-${s.id}"><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(s.ts[0],'sm')}<div><b>${esc(s.name)}</b><span>${s.ts.length} talk${s.ts.length>1?'s':''}${s.ts.some(t=>t.e)?' · Explicit':''}</span></div></div><span></span></a>`).join('')}</div>`;
+V.speaker=id=>{const s=SPEAKERS.find(y=>y.id===id);if(!s)return V.speakers();const key='speaker-'+id;const m=M[s.ts[0].moods[0]];return mhero(s.name,'Speaker',s.ts[0].k==='f'?[m.c[0],'#2a0f1a']:m.c,key)+`<div class="chips">${cleanBtn()}</div>`+list(queueFor(key),key)};
+V.library=()=>`<div class="hero"><h1>Library</h1></div>
+ <section><div class="sec-h"><h2>Saved talks</h2></div>${S.saved.length?list(queueFor('saved'),'saved'):'<p class="empty">Tap the heart on any talk to keep it here.</p>'}</section>
+ <section><div class="sec-h"><h2>Your wins</h2></div><div class="chips" style="margin-top:0"><button class="pill a" data-addwin>Add a win</button>${S.wins.length?'<button class="pill o" data-reel>Play my wins</button>':''}</div>
+ <div class="wins" style="margin-top:12px">${S.wins.length?S.wins.map(w=>`<div class="win"><div>${esc(w.text)}<small>${esc(w.date)}</small></div><button data-delwin="${esc(w.id)}" aria-label="Delete this win">${ic.trash}</button></div>`).join(''):'<p class="empty">No wins yet. Start with one thing you did today.</p>'}</div></section>
+ <section><div class="sec-h"><h2>Recently played</h2></div>${S.recent.length?list(queueFor('recent'),'recent'):'<p class="empty">Talks you play show up here.</p>'}</section>
+ <section><div class="sec-h"><h2>Your name</h2></div><input id="nameIn" type="text" autocomplete="given-name" placeholder="For your greeting" aria-label="Your name for the greeting" value="${esc(S.name||'')}"></section>
+ <p class="empty" style="font-size:13px">Saved talks, wins and your name are kept in this browser on this device.</p>`;
+V.search=()=>`<div class="hero"><h1>Search</h1></div><input id="q" class="search" type="search" placeholder="Speaker, talk, mood or explicit" aria-label="Search talks" value="${esc(Q)}"><div id="res" style="margin-top:10px">${Q?list(found(),'search'):''}</div>`;
+
+const NAV=[['home','Home',ic.home],['moods','Moods',ic.moods],['library','Library',ic.lib],['search','Search',ic.search]];
+function route(){const h=(location.hash||'#home').slice(1);let html,tab='home';
+ if(h.startsWith('mood-')){html=V.mood(h.slice(5));tab='moods'}
+ else if(h.startsWith('moment-'))html=V.moment(h.slice(7));
+ else if(h.startsWith('speaker-'))html=V.speaker(h.slice(8));
+ else if(V[h]&&!['mood','moment','speaker'].includes(h)){html=V[h]();tab=['moods','library','search'].includes(h)?h:'home'}
+ else html=V.home();
+ document.getElementById('view').innerHTML=html;
+ document.getElementById('nav').innerHTML=NAV.map(([id,l,s])=>`<a href="#${id}" ${tab===id?'aria-current="page"':''}>${s}${l}</a>`).join('');
+ const ni=document.getElementById('nameIn');if(ni)ni.addEventListener('change',()=>{S.name=ni.value.trim().slice(0,40);save()});
+ const q=document.getElementById('q');if(q){q.addEventListener('input',()=>{Q=q.value;document.getElementById('res').innerHTML=Q?list(found(),'search'):''});if(!Q)q.focus()}
+}
+const rerender=()=>{const y=scrollY;route();scrollTo(0,y)};
+
+// player
+let P={q:[],i:0,open:false,playing:false},yt=null,ytReady=false,ytWant=null;
+const pl=document.getElementById('player');
+if(EMBED)pl.classList.add('embed');
+function loadYT(){if(document.getElementById('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:ytWant,playerVars:{playsinline:1,rel:0,autoplay:1},events:{onReady:()=>{ytReady=true},onStateChange:e=>{P.playing=e.data===1;drawBar();if(e.data===0)step(1)}}})};
+function cue(t){if(!EMBED)return;if(yt&&ytReady){yt.loadVideoById(t.yt)}else{ytWant=t.yt;loadYT()}}
+function play(queue,i,open=true){if(!queue.length)return;P.q=queue.map(t=>t.yt);P.i=i;const t=BY[P.q[i]];
+ markHeard(t);
+ cue(t);P.open=open;drawPlayer()}
+function step(d){if(!P.q.length)return;P.i=(P.i+d+P.q.length)%P.q.length;const t=BY[P.q[P.i]];markHeard(t);cue(t);drawPlayer()}
+function drawBar(){const t=BY[P.q[P.i]];if(!t)return;
+ document.getElementById('pbar').innerHTML=`<button class="meta" data-expand style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(t,'sm')}<div><b>${esc(t.title)}</b><span>${esc(t.sp)}</span></div></button>
+ <div class="ctl">${EMBED?`<button data-toggle aria-label="${P.playing?'Pause':'Play'}">${P.playing?ic.pause:ic.play}</button>`:`<a href="${url(t)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">${ic.yt}</a>`}<button data-next aria-label="Next talk">${ic.next}</button><button data-close aria-label="Close player">${ic.x}</button></div>`}
+function drawPlayer(){const t=BY[P.q[P.i]];if(!t){pl.hidden=true;return}
+ pl.hidden=false;pl.classList.toggle('full',P.open);pl.classList.toggle('dock',!P.open);
+ document.body.style.paddingBottom=EMBED?'340px':'170px';
+ const m=M[t.moods[0]];const up=P.q.slice(P.i+1).concat(P.q.slice(0,P.i)).slice(0,5).map(i=>BY[i]);
+ document.getElementById('pfull').innerHTML=`<div class="ptop"><button class="iconbtn" data-collapse aria-label="Minimize player">${ic.down}</button><span>${P.i+1} of ${P.q.length}</span><button class="iconbtn" data-close aria-label="Close player">${ic.x}</button></div>
+ ${art(t,'big')}
+ <h2>${esc(t.title)}</h2><p class="sub">${esc(t.sp)} · ${esc(t.ch)} · ${LEN[t.len]}</p>
+ <div class="pctl"><button data-prev aria-label="Previous talk">${ic.prev}</button>
+ ${EMBED?`<button class="main" data-toggle>${P.playing?ic.pause+'Pause':ic.play+'Play'}</button>`:`<a class="main" href="${url(t)}" target="_blank" rel="noopener">${ic.yt}Watch on YouTube</a>`}
+ <button data-next aria-label="Next talk">${ic.next}</button></div>
+ <div class="pacts"><button class="pill o ${S.saved.includes(t.yt)?'on':''}" data-save="${esc(t.yt)}" aria-pressed="${S.saved.includes(t.yt)}">${ic.heart}${S.saved.includes(t.yt)?'Saved':'Save'}</button><button class="pill o" data-share="${esc(t.yt)}">${ic.share}Share</button>${EMBED?`<a class="pill o" href="${url(t)}" target="_blank" rel="noopener">${ic.yt}YouTube</a>`:''}</div>
+ <div class="word" style="margin-top:22px"><q>${esc(m.v[0])}</q><cite>${esc(m.v[1])}, KJV</cite></div>
+ ${up.length?`<div class="upnext"><h2>Up next</h2>${up.map(u=>`<div class="trk"><button class="meta" data-jump="${esc(u.yt)}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(u,'sm')}<div><b>${esc(u.title)}</b><span>${esc(u.sp)}</span></div></button></div>`).join('')}</div>`:''}
+ <p class="note">${EMBED?'Talks play from the speaker\u2019s own YouTube channel.':'In this preview, talks open on YouTube. Once Rally is online at its own address, they play right here.'}</p>`;
+ drawBar();
+ if(P.open)scrollTo(0,0)}
+
+// share
+const sh=document.getElementById('share'),st=document.getElementById('shareText'),sm=document.getElementById('shareMsg');
+function openShare(id){const t=BY[id];st.value=`This made me think of you: "${t.title}" by ${t.sp}. ${url(t)}`;sm.textContent='';
+ document.getElementById('smsBtn').href='sms:?&body='+encodeURIComponent(st.value);sh.hidden=false;
+ if(EMBED&&navigator.share){navigator.share({title:t.title,text:`This made me think of you: "${t.title}" by ${t.sp}.`,url:url(t)}).then(()=>{sh.hidden=true}).catch(()=>{})}}
+document.getElementById('copyBtn').onclick=()=>{navigator.clipboard?.writeText(st.value).then(()=>{sm.textContent='Copied. Paste it into a text to your friend.'}).catch(()=>{st.select();sm.textContent='Select the message and copy it.'})??(st.select(),sm.textContent='Select the message and copy it.')};
+st.oninput=()=>{document.getElementById('smsBtn').href='sms:?&body='+encodeURIComponent(st.value)};
+document.getElementById('shareClose').onclick=()=>{sh.hidden=true};
+sh.onclick=e=>{if(e.target===sh)sh.hidden=true};
+
+// wins
+const ws=document.getElementById('winSheet'),wt=document.getElementById('winText');
+const openWin=()=>{ws.hidden=false;wt.focus()};
+document.getElementById('winClose').onclick=()=>{ws.hidden=true};
+ws.onclick=e=>{if(e.target===ws)ws.hidden=true};
+document.getElementById('winForm').onsubmit=e=>{e.preventDefault();const v=wt.value.trim();if(!v)return;
+ const d=new Date();S.wins.unshift({id:String(Date.now()),text:v,date:d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})});save();wt.value='';ws.hidden=true;rerender()};
+const reel=document.getElementById('reel');let ri=0;
+const drawReel=()=>{const w=S.wins[ri];document.getElementById('reelP').textContent=w.text;document.getElementById('reelS').textContent=`${w.date} · win ${ri+1} of ${S.wins.length}`};
+const openReel=()=>{if(!S.wins.length)return;ri=Math.floor(Math.random()*S.wins.length);drawReel();reel.hidden=false};
+document.getElementById('reelX').onclick=()=>{reel.hidden=true};
+document.getElementById('reelNext').onclick=()=>{ri=(ri+1)%S.wins.length;drawReel()};
+document.getElementById('reelPrev').onclick=()=>{ri=(ri-1+S.wins.length)%S.wins.length;drawReel()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){sh.hidden=true;ws.hidden=true;reel.hidden=true;if(P.open){P.open=false;drawPlayer()}}
+ if(!reel.hidden&&e.key==='ArrowRight')document.getElementById('reelNext').click();if(!reel.hidden&&e.key==='ArrowLeft')document.getElementById('reelPrev').click()});
+
+// one click handler for the whole page
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.play){const q=queueFor(d.list);play(q,Math.max(0,q.findIndex(t=>t.yt===d.play)))}
+ else if(d.playall){play(queueFor(d.playall),0)}
+ else if(d.shuffle){const q=[...queueFor(d.shuffle)];for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}play(q,0)}
+ else if(d.save){S.saved=S.saved.includes(d.save)?S.saved.filter(x=>x!==d.save):[d.save,...S.saved];save();rerender();if(!pl.hidden)drawPlayer()}
+ else if(d.share!==undefined&&d.share)openShare(d.share)
+ else if('clean' in d){S.clean=!S.clean;save();rerender()}
+ else if(d.fk){F.k=d.fk;rerender()}
+ else if(d.fl){F.len=d.fl;rerender()}
+ else if('addwin' in d)openWin()
+ else if('reel' in d)openReel()
+ else if(d.delwin){S.wins=S.wins.filter(w=>w.id!==d.delwin);save();rerender()}
+ else if('expand' in d){P.open=true;drawPlayer()}
+ else if('collapse' in d){P.open=false;drawPlayer()}
+ else if('close' in d){if(yt&&ytReady)yt.stopVideo();P.q=[];P.open=false;pl.hidden=true;document.body.style.paddingBottom=''}
+ else if('next' in d)step(1)
+ else if('prev' in d)step(-1)
+ else if(d.jump){P.i=P.q.indexOf(d.jump);step(0)}
+ else if('toggle' in d){if(yt&&ytReady){P.playing?yt.pauseVideo():yt.playVideo()}}
+});
+addEventListener('hashchange',()=>{F={k:'all',len:'all'};if(P.open){P.open=false;drawPlayer()}route();scrollTo(0,0)});
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#winText').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
