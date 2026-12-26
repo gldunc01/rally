@@ -207,7 +207,7 @@ const ic={
 // first library date; talks added in later weekly batches carry their own date
 const LAUNCH='2026-12-26';
 // shown at the bottom of Library so it's easy to tell which copy a phone has
-const VERSION='Dec 26 YouTube app switch';
+const VERSION='Dec 26 no counts';
 const MOODS=[
  {id:'badass',name:'Like a badass',c:['#ff5a3c','#b3122e'],v:['For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.','2 Timothy 1:7']},
  {id:'hyped',name:'Hyped up',c:['#ff3d6e','#a3124a'],v:['I can do all things through Christ which strengtheneth me.','Philippians 4:13']},
@@ -457,7 +457,7 @@ const has=(t,ms)=>ms.some(m=>t.moods.includes(m));
 const MOMENTS=[
  {id:'morning',name:'Before 8 AM',sub:'Study hour fuel',c:['#ffb627','#e8590c'],pick:()=>T.filter(t=>has(t,['fresh','determined','grateful'])&&t.len!=='s')},
  {id:'workout',name:'Pre-workout',sub:'Lace up and go',c:['#ff3d6e','#8e0f3b'],pick:()=>T.filter(t=>has(t,['hyped','badass'])&&t.len==='q')},
- {id:'trash',name:'Trash talk',sub:'Explicit. No feelings spared',c:['#2b2327','#000000'],pick:()=>T.filter(t=>t.e)},
+ {id:'trash',name:'Trash talk',sub:'No feelings spared',c:['#2b2327','#000000'],pick:()=>T.filter(t=>t.e)},
  {id:'car',name:'In the car',sub:'Between calls and pickups',c:['#2fa39b','#14504d'],pick:()=>T.filter(t=>t.len!=='q')},
  {id:'study',name:'Study time',sub:'Stop putting it off',c:['#4c8fd8','#1d3e6b'],pick:()=>T.filter(t=>has(t,['procrastinating','getitdone']))},
  {id:'sunday',name:'Sunday reset',sub:'Before youth ministry',c:['#d9a35c','#7a4c1a'],pick:()=>T.filter(t=>t.k==='f'),faith:true}
@@ -500,7 +500,7 @@ const row=(t,list)=>`<div class="trk">
 const list=(ts,key)=>ts.length?`<div class="list">${ts.map(t=>row(t,key)).join('')}</div>`:`<p class="empty">${S.clean?'Nothing clean here yet. Turn off Clean only to see the rest.':'Nothing here yet.'}</p>`;
 const tile=(t,key)=>`${opener(t,key,'tile','')}${art(t)}<b>${E(t)}${esc(t.title)}</b><span>${esc(t.sp)}</span>${closer()}`;
 const clean=ts=>S.clean?ts.filter(t=>!t.e):ts;
-const moodBtn=m=>`<a class="mood" href="#mood-${m.id}" style="background:linear-gradient(140deg,${m.c[0]},${m.c[1]})">${esc(m.name)}<small>${clean(T.filter(t=>t.moods.includes(m.id))).length} talks</small></a>`;
+const moodBtn=m=>`<a class="mood" href="#mood-${m.id}" style="background:linear-gradient(140deg,${m.c[0]},${m.c[1]})">${esc(m.name)}</a>`;
 
 // list keys tell the player what queue to use
 function queueFor(key){
@@ -528,9 +528,9 @@ const cleanBtn=()=>`<button class="chip" data-clean aria-pressed="${S.clean}">Cl
 
 const V={};
 V.home=()=>{const w=verseToday();const rec=S.recent.map(i=>BY[i]).filter(Boolean).slice(0,10);
- return `<div class="hero"><h1>${hello()}</h1><p>How are you feeling right now? Tap it and Rally builds the playlist. ${clean(T).filter(t=>!heardLately(t)).length} talks you haven't heard yet.</p></div>
+ return `<div class="hero"><h1>${hello()}</h1><p>How are you feeling right now? Tap it and Rally builds the playlist.</p></div>
  <div class="moods">${MOODS.map(moodBtn).join('')}</div>
- <section><div class="sec-h"><h2>Made for your moments</h2></div><div class="row">${MOMENTS.filter(x=>!(S.clean&&x.id==='trash')).map(x=>`<a class="moment" href="#moment-${x.id}" style="background:linear-gradient(140deg,${x.c[0]},${x.c[1]})"><span>${queueFor('moment-'+x.id).length} talks${x.id==='trash'?' · Explicit':''}</span><div><b>${esc(x.name)}</b><br><span>${esc(x.sub)}</span></div></a>`).join('')}</div></section>
+ <section><div class="sec-h"><h2>Made for your moments</h2></div><div class="row">${MOMENTS.filter(x=>!(S.clean&&x.id==='trash')).map(x=>`<a class="moment" href="#moment-${x.id}" style="background:linear-gradient(140deg,${x.c[0]},${x.c[1]})"><span>${x.id==='trash'?'Explicit':''}</span><div><b>${esc(x.name)}</b><br><span>${esc(x.sub)}</span></div></a>`).join('')}</div></section>
  <section class="word"><q>${esc(w.v[0])}</q><cite>${esc(w.v[1])}, KJV · Word for today</cite></section>
  ${rec.length?`<section><div class="sec-h"><h2>Pick up again</h2></div><div class="row">${rec.map(t=>tile(t,'recent')).join('')}</div></section>`:''}
  ${shelf('New this week','new')}
@@ -538,8 +538,8 @@ V.home=()=>{const w=verseToday();const rec=S.recent.map(i=>BY[i]).filter(Boolean
  ${shelf('Pep talks','pep','pep')}
  ${shelf('Women who win','women','women')}
  ${shelf('Faith shelf','faith','faith')}
- <section><div class="sec-h"><h2>Speakers</h2><a href="#speakers">See all</a></div><div class="chips">${SPEAKERS.filter(s=>!/ mix$| and /.test(s.name)).slice(0,16).map(s=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#speaker-${s.id}">${esc(s.name)} · ${s.ts.length}</a>`).join('')}</div></section>
- <section><a class="pill o" href="#all">Browse all ${clean(T).length} talks</a></section>
+ <section><div class="sec-h"><h2>Speakers</h2><a href="#speakers">See all</a></div><div class="chips">${SPEAKERS.filter(s=>!/ mix$| and /.test(s.name)).slice(0,16).map(s=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#speaker-${s.id}">${esc(s.name)}</a>`).join('')}</div></section>
+ <section><a class="pill o" href="#all">Browse all talks</a></section>
  <section class="word"><div class="sec-h"><h2>Your wins</h2><a href="#library">Open</a></div><p style="margin:0;color:var(--mute)">${S.wins.length?`You've logged ${S.wins.length} win${S.wins.length>1?'s':''}. Play them back when confidence is low.`:'Write down what you get done. On a hard day, play your own wins back.'}</p><div class="chips"><button class="pill a" data-addwin>Add a win</button>${S.wins.length?'<button class="pill o" data-reel>Play my wins</button>':''}</div></section>`};
 V.moods=()=>`<div class="hero"><h1>Moods</h1><p>Every mood has a verse and a playlist that mixes pep talks with faith.</p></div><div class="chips">${cleanBtn()}</div><div class="moods" style="margin-top:12px">${MOODS.map(moodBtn).join('')}</div>`;
 const chips=(kinds=true)=>`${kinds?`<div class="chips" role="group" aria-label="Filter">${[['all','Everything'],['c','Pep talks'],['f','Faith']].map(([v,l])=>`<button class="chip" data-fk="${v}" aria-pressed="${F.k===v}">${l}</button>`).join('')}${cleanBtn()}</div>`:`<div class="chips">${cleanBtn()}</div>`}
@@ -548,7 +548,7 @@ function mhero(name,sub,c,key,v){return `<div class="mhero" style="background:li
  <p style="margin:0 0 6px;opacity:.85;font-weight:600">${esc(sub)}</p><h1>${esc(name)}</h1>
  ${v?`<q>${esc(v[0])}</q><cite>${esc(v[1])}, KJV</cite>`:''}
  <div class="btns"><button class="pill w" data-playall="${esc(key)}">${ic.play}Play all</button><button class="pill g" data-shuffle="${esc(key)}">Shuffle</button></div></div>`}
-const count=key=>`<p class="empty" style="padding:6px 0 0">${queueFor(key).length} talks</p>`;
+const count=()=>'';
 V.mood=id=>{const m=M[id];if(!m)return V.home();const key='mood-'+id;
  return mhero(m.name,'Feeling',m.c,key,m.v)+chips()+count(key)+list(queueFor(key),key)};
 V.moment=id=>{const x=MOMENTS.find(y=>y.id===id);if(!x)return V.home();const key='moment-'+id;return mhero(x.name,x.sub,x.c,key)+(x.id==='trash'?'':`<div class="chips">${cleanBtn()}</div>`)+list(queueFor(key),key)};
@@ -556,7 +556,7 @@ V.faith=()=>mhero('Faith shelf','Sermons and teaching',['#b3122e','#2a0f1a'],'fa
 V.pep=()=>mhero('Pep talks','Athletes, coaches, legends and hype',['#ff5a3c','#6e1717'],'pep')+chips(false)+count('pep')+list(queueFor('pep'),'pep');
 V.women=()=>mhero('Women who win','Oprah, Serena, Simone, Lisa Nichols and more',['#ee7fa6','#a83a63'],'women')+list(queueFor('women'),'women');
 V.all=()=>`<div class="hero"><h1>All talks</h1></div>`+chips()+count('all')+list(queueFor('all'),'all');
-V.speakers=()=>`<div class="hero"><h1>Speakers</h1><p>${SPEAKERS.length} voices in Rally.</p></div><div class="list">${SPEAKERS.map(s=>`<a class="trk" style="text-decoration:none" href="#speaker-${s.id}"><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(s.ts[0],'sm')}<div><b>${esc(s.name)}</b><span>${s.ts.length} talk${s.ts.length>1?'s':''}${s.ts.some(t=>t.e)?' · Explicit':''}</span></div></div><span></span></a>`).join('')}</div>`;
+V.speakers=()=>`<div class="hero"><h1>Speakers</h1></div><div class="list">${SPEAKERS.map(s=>`<a class="trk" style="text-decoration:none" href="#speaker-${s.id}"><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(s.ts[0],'sm')}<div><b>${esc(s.name)}</b><span>${s.ts.some(t=>t.e)?'Explicit':'Speaker'}</span></div></div><span></span></a>`).join('')}</div>`;
 V.speaker=id=>{const s=SPEAKERS.find(y=>y.id===id);if(!s)return V.speakers();const key='speaker-'+id;const m=M[s.ts[0].moods[0]];return mhero(s.name,'Speaker',s.ts[0].k==='f'?[m.c[0],'#2a0f1a']:m.c,key)+`<div class="chips">${cleanBtn()}</div>`+list(queueFor(key),key)};
 V.library=()=>`<div class="hero"><h1>Library</h1></div>
  <section><div class="sec-h"><h2>Playback</h2></div><div class="chips" style="margin-top:0">${cleanBtn()}</div><p class="empty" style="padding:6px 0 0;font-size:14px">Play in YouTube app opens each talk in the YouTube app, where your Premium skips the ads.</p></section>
@@ -603,7 +603,7 @@ function drawBar(){const t=BY[P.q[P.i]];if(!t)return;
 function drawPlayer(){const t=BY[P.q[P.i]];if(!t){pl.hidden=true;return}
  pl.hidden=false;pl.classList.toggle('full',P.open);pl.classList.toggle('dock',!P.open);
  const m=M[t.moods[0]];const up=P.q.slice(P.i+1).concat(P.q.slice(0,P.i)).slice(0,5).map(i=>BY[i]);
- document.getElementById('phead').innerHTML=`<div class="ptop"><button class="iconbtn" data-collapse aria-label="Minimize player">${ic.down}</button><span>${P.i+1} of ${P.q.length}</span><button class="iconbtn" data-close aria-label="Close player">${ic.x}</button></div>`;
+ document.getElementById('phead').innerHTML=`<div class="ptop"><button class="iconbtn" data-collapse aria-label="Minimize player">${ic.down}</button><span>Now playing</span><button class="iconbtn" data-close aria-label="Close player">${ic.x}</button></div>`;
  document.getElementById('pfull').innerHTML=`${art(t,'big')}
  <h2>${esc(t.title)}</h2><p class="sub">${esc(t.sp)} · ${esc(t.ch)} · ${LEN[t.len]}</p>
  <div class="pctl"><button data-prev aria-label="Previous talk">${ic.prev}</button>
