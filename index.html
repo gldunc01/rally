@@ -92,7 +92,10 @@ nav.bot a svg{width:24px;height:24px}
 nav.bot a[aria-current=page]{color:var(--acc)}
 #player{position:fixed;z-index:40;left:0;right:0;background:var(--card);border-top:1px solid var(--line)}
 #player[hidden]{display:none}
-#player.dock{bottom:64px;bottom:calc(64px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+#player.dock{top:58px;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.phead{display:none;max-width:640px;margin:0 auto;padding:12px 18px}
+.full .phead{display:block}
+.full.embed .pv{max-width:640px;margin:0 auto}
 #player.full{inset:0;overflow:auto;background:var(--bg);border:0}
 .pv{background:#000;aspect-ratio:16/9;width:100%;max-height:60vh;display:none}
 .pv iframe,.pv>div{width:100%;height:100%;border:0;display:block}
@@ -106,7 +109,7 @@ nav.bot a[aria-current=page]{color:var(--acc)}
 .pbar .ctl button,.pbar .ctl a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .pbar svg{width:22px;height:22px}
 .full .pbar{display:none}
-.pfull{display:none;max-width:640px;margin:0 auto;padding:16px 18px 40px}
+.pfull{display:none;max-width:640px;margin:0 auto;padding:8px 18px 40px}
 .full .pfull{display:block}
 .pfull .art.big{width:min(78vw,320px);height:min(78vw,320px);border-radius:22px;margin:16px auto}
 .embed .pfull .art.big{display:none}
@@ -147,8 +150,9 @@ nav.bot a[aria-current=page]{color:var(--acc)}
 <main id="view" class="wrap"></main>
 
 <div id="player" hidden>
-  <div class="pfull" id="pfull"></div>
+  <div class="phead" id="phead"></div>
   <div class="pv"><div id="yt"></div></div>
+  <div class="pfull" id="pfull"></div>
   <div class="pbar" id="pbar"></div>
 </div>
 
@@ -575,21 +579,24 @@ let P={q:[],i:0,open:false,playing:false},yt=null,ytReady=false,ytWant=null;
 const pl=document.getElementById('player');
 if(EMBED)pl.classList.add('embed');
 function loadYT(){if(document.getElementById('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:ytWant,playerVars:{playsinline:1,rel:0,autoplay:1},events:{onReady:()=>{ytReady=true},onStateChange:e=>{P.playing=e.data===1;drawBar();if(e.data===0)step(1)}}})};
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:ytWant,playerVars:{playsinline:1,rel:0,autoplay:1},events:{onReady:()=>{ytReady=true},onStateChange:e=>{P.playing=e.data===1||e.data===3;syncToggle();if(e.data===0)step(1)}}})};
 function cue(t){if(!EMBED)return;if(yt&&ytReady){yt.loadVideoById(t.yt)}else{ytWant=t.yt;loadYT()}}
 function play(queue,i,open=true){if(!queue.length)return;P.q=queue.map(t=>t.yt);P.i=i;const t=BY[P.q[i]];
  markHeard(t);
  cue(t);P.open=open;drawPlayer()}
 function step(d){if(!P.q.length)return;P.i=(P.i+d+P.q.length)%P.q.length;const t=BY[P.q[P.i]];markHeard(t);cue(t);drawPlayer()}
+// keep every play/pause button in step with the video
+function syncToggle(){document.querySelectorAll('#player [data-toggle]').forEach(b=>{const main=b.classList.contains('main');b.innerHTML=P.playing?ic.pause+(main?'Pause':''):ic.play+(main?'Play':'');b.setAttribute('aria-label',P.playing?'Pause':'Play')})}
+// the docked player sits at the top, under the header, so push the page down by its height
+function padForDock(){document.body.style.paddingTop=(!pl.hidden&&!P.open)?pl.offsetHeight+'px':''}
 function drawBar(){const t=BY[P.q[P.i]];if(!t)return;
  document.getElementById('pbar').innerHTML=`<button class="meta" data-expand style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(t,'sm')}<div><b>${esc(t.title)}</b><span>${esc(t.sp)}</span></div></button>
  <div class="ctl">${EMBED?`<button data-toggle aria-label="${P.playing?'Pause':'Play'}">${P.playing?ic.pause:ic.play}</button>`:`<a href="${url(t)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">${ic.yt}</a>`}<button data-next aria-label="Next talk">${ic.next}</button><button data-close aria-label="Close player">${ic.x}</button></div>`}
 function drawPlayer(){const t=BY[P.q[P.i]];if(!t){pl.hidden=true;return}
  pl.hidden=false;pl.classList.toggle('full',P.open);pl.classList.toggle('dock',!P.open);
- document.body.style.paddingBottom=EMBED?'340px':'170px';
  const m=M[t.moods[0]];const up=P.q.slice(P.i+1).concat(P.q.slice(0,P.i)).slice(0,5).map(i=>BY[i]);
- document.getElementById('pfull').innerHTML=`<div class="ptop"><button class="iconbtn" data-collapse aria-label="Minimize player">${ic.down}</button><span>${P.i+1} of ${P.q.length}</span><button class="iconbtn" data-close aria-label="Close player">${ic.x}</button></div>
- ${art(t,'big')}
+ document.getElementById('phead').innerHTML=`<div class="ptop"><button class="iconbtn" data-collapse aria-label="Minimize player">${ic.down}</button><span>${P.i+1} of ${P.q.length}</span><button class="iconbtn" data-close aria-label="Close player">${ic.x}</button></div>`;
+ document.getElementById('pfull').innerHTML=`${art(t,'big')}
  <h2>${esc(t.title)}</h2><p class="sub">${esc(t.sp)} · ${esc(t.ch)} · ${LEN[t.len]}</p>
  <div class="pctl"><button data-prev aria-label="Previous talk">${ic.prev}</button>
  ${EMBED?`<button class="main" data-toggle>${P.playing?ic.pause+'Pause':ic.play+'Play'}</button>`:`<a class="main" href="${url(t)}" target="_blank" rel="noopener">${ic.yt}Watch on YouTube</a>`}
@@ -598,8 +605,8 @@ function drawPlayer(){const t=BY[P.q[P.i]];if(!t){pl.hidden=true;return}
  <div class="word" style="margin-top:22px"><q>${esc(m.v[0])}</q><cite>${esc(m.v[1])}, KJV</cite></div>
  ${up.length?`<div class="upnext"><h2>Up next</h2>${up.map(u=>`<div class="trk"><button class="meta" data-jump="${esc(u.yt)}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(u,'sm')}<div><b>${esc(u.title)}</b><span>${esc(u.sp)}</span></div></button></div>`).join('')}</div>`:''}
  <p class="note">${EMBED?'Talks play from the speaker\u2019s own YouTube channel.':'In this preview, talks open on YouTube. Once Rally is online at its own address, they play right here.'}</p>`;
- drawBar();
- if(P.open)scrollTo(0,0)}
+ drawBar();syncToggle();padForDock();
+ if(P.open){pl.scrollTop=0;scrollTo(0,0)}}
 
 // share
 const sh=document.getElementById('share'),st=document.getElementById('shareText'),sm=document.getElementById('shareMsg');
@@ -642,11 +649,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  else if(d.delwin){S.wins=S.wins.filter(w=>w.id!==d.delwin);save();rerender()}
  else if('expand' in d){P.open=true;drawPlayer()}
  else if('collapse' in d){P.open=false;drawPlayer()}
- else if('close' in d){if(yt&&ytReady)yt.stopVideo();P.q=[];P.open=false;pl.hidden=true;document.body.style.paddingBottom=''}
+ else if('close' in d){if(yt&&ytReady)yt.stopVideo();P.q=[];P.open=false;pl.hidden=true;padForDock()}
  else if('next' in d)step(1)
  else if('prev' in d)step(-1)
  else if(d.jump){P.i=P.q.indexOf(d.jump);step(0)}
- else if('toggle' in d){if(yt&&ytReady){P.playing?yt.pauseVideo():yt.playVideo()}}
+ else if('toggle' in d){if(yt&&ytReady){const was=P.playing;P.playing=!was;syncToggle();was?yt.pauseVideo():yt.playVideo()}}
 });
 addEventListener('hashchange',()=>{F={k:'all',len:'all'};if(P.open){P.open=false;drawPlayer()}route();scrollTo(0,0)});
 route();
