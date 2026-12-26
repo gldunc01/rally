@@ -63,6 +63,7 @@ section{margin:26px 0}
 .trk .acts button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .trk .acts svg{width:21px;height:21px}
 .on svg{fill:var(--acc);stroke:var(--acc)}
+a.meta,a.tile{color:inherit;text-decoration:none}
 .ex{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;background:var(--mute);color:var(--bg);font:700 11px/1 Inter,sans-serif;font-style:normal;margin-right:6px;vertical-align:2px}
 .tile .ex{vertical-align:1px}
 a.trk{color:inherit}
@@ -206,7 +207,7 @@ const ic={
 // first library date; talks added in later weekly batches carry their own date
 const LAUNCH='2026-12-26';
 // shown at the bottom of Library so it's easy to tell which copy a phone has
-const VERSION='Dec 26 player fix 2';
+const VERSION='Dec 26 YouTube app switch';
 const MOODS=[
  {id:'badass',name:'Like a badass',c:['#ff5a3c','#b3122e'],v:['For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.','2 Timothy 1:7']},
  {id:'hyped',name:'Hyped up',c:['#ff3d6e','#a3124a'],v:['I can do all things through Christ which strengtheneth me.','Philippians 4:13']},
@@ -474,7 +475,7 @@ const ini=s=>s.replace(/ mix$/,'').replace(/[^A-Za-z .]/g,'').split(/[ .]+/).fil
 
 // saved data lives in this browser
 const KEY='rally.v1';
-let S={saved:[],recent:[],wins:[],clean:false,heard:{}};
+let S={saved:[],recent:[],wins:[],clean:false,heard:{},ytApp:false};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S={...S,...d}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 if(!S.heard)S.heard={};
@@ -487,13 +488,17 @@ const isNew=t=>t.added>LAUNCH&&(Date.parse(today())-Date.parse(t.added))<=14*DAY
 
 const art=(t,cls='')=>{const m=M[t.moods[0]];const c=t.k==='f'?[m.c[0],'#2a0f1a']:t.e?['#2b2327','#000']:[m.c[0],m.c[1]];
  return `<div class="art ${cls}" style="background:linear-gradient(150deg,${c[0]},${c[1]})" aria-hidden="true"><span class="ini">${esc(ini(t.sp))}</span><span class="tag">${t.k==='f'?'Faith':t.e?'Trash talk':'Pep talk'}</span></div>`};
+// with the YouTube app switch on, a talk is a plain link to YouTube, which the phone opens in the YouTube app
+const opener=(t,list,cls,style)=>S.ytApp?`<a class="${cls}" href="${url(t)}" target="_blank" rel="noopener" data-yt="${esc(t.yt)}" style="${style}">`:`<button class="${cls}" data-play="${esc(t.yt)}" data-list="${esc(list)}" style="${style}">`;
+const closer=()=>S.ytApp?'</a>':'</button>';
+const openYT=t=>{if(!t)return;markHeard(t);const a=document.createElement('a');a.href=url(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 const E=t=>t.e?'<i class="ex" title="Explicit">E</i>':'';
 const row=(t,list)=>`<div class="trk">
- <button class="meta" data-play="${esc(t.yt)}" data-list="${esc(list)}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(t,'sm')}<div><b>${E(t)}${esc(t.title)}</b><span>${isNew(t)?'New · ':''}${esc(t.sp)} · ${LEN[t.len]}${heardLately(t)?' · Heard':''}</span></div></button>
+ ${opener(t,list,'meta','display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center')}${art(t,'sm')}<div><b>${E(t)}${esc(t.title)}</b><span>${isNew(t)?'New · ':''}${esc(t.sp)} · ${LEN[t.len]}${heardLately(t)?' · Heard':''}</span></div>${closer()}
  <div class="acts"><button data-save="${esc(t.yt)}" class="${S.saved.includes(t.yt)?'on':''}" aria-label="Save ${esc(t.title)}" aria-pressed="${S.saved.includes(t.yt)}">${ic.heart}</button><button data-share="${esc(t.yt)}" aria-label="Share ${esc(t.title)}">${ic.share}</button></div>
 </div>`;
 const list=(ts,key)=>ts.length?`<div class="list">${ts.map(t=>row(t,key)).join('')}</div>`:`<p class="empty">${S.clean?'Nothing clean here yet. Turn off Clean only to see the rest.':'Nothing here yet.'}</p>`;
-const tile=(t,key)=>`<button class="tile" data-play="${esc(t.yt)}" data-list="${esc(key)}">${art(t)}<b>${E(t)}${esc(t.title)}</b><span>${esc(t.sp)}</span></button>`;
+const tile=(t,key)=>`${opener(t,key,'tile','')}${art(t)}<b>${E(t)}${esc(t.title)}</b><span>${esc(t.sp)}</span>${closer()}`;
 const clean=ts=>S.clean?ts.filter(t=>!t.e):ts;
 const moodBtn=m=>`<a class="mood" href="#mood-${m.id}" style="background:linear-gradient(140deg,${m.c[0]},${m.c[1]})">${esc(m.name)}<small>${clean(T.filter(t=>t.moods.includes(m.id))).length} talks</small></a>`;
 
@@ -519,7 +524,7 @@ const found=()=>{const q=Q.trim().toLowerCase();return q?T.filter(t=>(t.title+' 
 function verseToday(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return MOODS[n%MOODS.length]}
 function hello(){const h=new Date().getHours(),n=(S.name||'').trim();return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+n:'')}
 const shelf=(title,key,href,n=12)=>{const ts=queueFor(key).slice(0,n);return ts.length?`<section><div class="sec-h"><h2>${title}</h2>${href?`<a href="#${href}">See all</a>`:''}</div><div class="row">${ts.map(t=>tile(t,key)).join('')}</div></section>`:''};
-const cleanBtn=()=>`<button class="chip" data-clean aria-pressed="${S.clean}">Clean only</button>`;
+const cleanBtn=()=>`<button class="chip" data-clean aria-pressed="${S.clean}">Clean only</button><button class="chip" data-ytapp aria-pressed="${S.ytApp}">Play in YouTube app</button>`;
 
 const V={};
 V.home=()=>{const w=verseToday();const rec=S.recent.map(i=>BY[i]).filter(Boolean).slice(0,10);
@@ -554,6 +559,7 @@ V.all=()=>`<div class="hero"><h1>All talks</h1></div>`+chips()+count('all')+list
 V.speakers=()=>`<div class="hero"><h1>Speakers</h1><p>${SPEAKERS.length} voices in Rally.</p></div><div class="list">${SPEAKERS.map(s=>`<a class="trk" style="text-decoration:none" href="#speaker-${s.id}"><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(s.ts[0],'sm')}<div><b>${esc(s.name)}</b><span>${s.ts.length} talk${s.ts.length>1?'s':''}${s.ts.some(t=>t.e)?' · Explicit':''}</span></div></div><span></span></a>`).join('')}</div>`;
 V.speaker=id=>{const s=SPEAKERS.find(y=>y.id===id);if(!s)return V.speakers();const key='speaker-'+id;const m=M[s.ts[0].moods[0]];return mhero(s.name,'Speaker',s.ts[0].k==='f'?[m.c[0],'#2a0f1a']:m.c,key)+`<div class="chips">${cleanBtn()}</div>`+list(queueFor(key),key)};
 V.library=()=>`<div class="hero"><h1>Library</h1></div>
+ <section><div class="sec-h"><h2>Playback</h2></div><div class="chips" style="margin-top:0">${cleanBtn()}</div><p class="empty" style="padding:6px 0 0;font-size:14px">Play in YouTube app opens each talk in the YouTube app, where your Premium skips the ads.</p></section>
  <section><div class="sec-h"><h2>Saved talks</h2></div>${S.saved.length?list(queueFor('saved'),'saved'):'<p class="empty">Tap the heart on any talk to keep it here.</p>'}</section>
  <section><div class="sec-h"><h2>Your wins</h2></div><div class="chips" style="margin-top:0"><button class="pill a" data-addwin>Add a win</button>${S.wins.length?'<button class="pill o" data-reel>Play my wins</button>':''}</div>
  <div class="wins" style="margin-top:12px">${S.wins.length?S.wins.map(w=>`<div class="win"><div>${esc(w.text)}<small>${esc(w.date)}</small></div><button data-delwin="${esc(w.id)}" aria-label="Delete this win">${ic.trash}</button></div>`).join(''):'<p class="empty">No wins yet. Start with one thing you did today.</p>'}</div></section>
@@ -638,12 +644,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){sh.hidden=true;ws.hidden=tru
 
 // one click handler for the whole page
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
- if(d.play){const q=queueFor(d.list);play(q,Math.max(0,q.findIndex(t=>t.yt===d.play)))}
- else if(d.playall){play(queueFor(d.playall),0)}
- else if(d.shuffle){const q=[...queueFor(d.shuffle)];for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}play(q,0)}
+ if(d.yt){const t=BY[d.yt];if(t)markHeard(t)}
+ else if(d.play){const q=queueFor(d.list);play(q,Math.max(0,q.findIndex(t=>t.yt===d.play)))}
+ else if(d.playall){const q=queueFor(d.playall);S.ytApp?openYT(q[0]):play(q,0)}
+ else if(d.shuffle){const q=[...queueFor(d.shuffle)];for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}S.ytApp?openYT(q[0]):play(q,0)}
  else if(d.save){S.saved=S.saved.includes(d.save)?S.saved.filter(x=>x!==d.save):[d.save,...S.saved];save();rerender();if(!pl.hidden)drawPlayer()}
  else if(d.share!==undefined&&d.share)openShare(d.share)
  else if('clean' in d){S.clean=!S.clean;save();rerender()}
+ else if('ytapp' in d){S.ytApp=!S.ytApp;save();if(S.ytApp&&!pl.hidden){if(yt&&ytReady)yt.pauseVideo();P.q=[];P.open=false;pl.hidden=true;padForDock()}rerender()}
  else if(d.fk){F.k=d.fk;rerender()}
  else if(d.fl){F.len=d.fl;rerender()}
  else if('addwin' in d)openWin()
