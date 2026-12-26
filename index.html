@@ -205,6 +205,8 @@ const ic={
 
 // first library date; talks added in later weekly batches carry their own date
 const LAUNCH='2026-12-26';
+// shown at the bottom of Library so it's easy to tell which copy a phone has
+const VERSION='Dec 26 player fix';
 const MOODS=[
  {id:'badass',name:'Like a badass',c:['#ff5a3c','#b3122e'],v:['For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.','2 Timothy 1:7']},
  {id:'hyped',name:'Hyped up',c:['#ff3d6e','#a3124a'],v:['I can do all things through Christ which strengtheneth me.','Philippians 4:13']},
@@ -557,7 +559,7 @@ V.library=()=>`<div class="hero"><h1>Library</h1></div>
  <div class="wins" style="margin-top:12px">${S.wins.length?S.wins.map(w=>`<div class="win"><div>${esc(w.text)}<small>${esc(w.date)}</small></div><button data-delwin="${esc(w.id)}" aria-label="Delete this win">${ic.trash}</button></div>`).join(''):'<p class="empty">No wins yet. Start with one thing you did today.</p>'}</div></section>
  <section><div class="sec-h"><h2>Recently played</h2></div>${S.recent.length?list(queueFor('recent'),'recent'):'<p class="empty">Talks you play show up here.</p>'}</section>
  <section><div class="sec-h"><h2>Your name</h2></div><input id="nameIn" type="text" autocomplete="given-name" placeholder="For your greeting" aria-label="Your name for the greeting" value="${esc(S.name||'')}"></section>
- <p class="empty" style="font-size:13px">Saved talks, wins and your name are kept in this browser on this device.</p>`;
+ <p class="empty" style="font-size:13px">Saved talks, wins and your name are kept in this browser on this device. Rally version ${VERSION}.</p>`;
 V.search=()=>`<div class="hero"><h1>Search</h1></div><input id="q" class="search" type="search" placeholder="Speaker, talk, mood or explicit" aria-label="Search talks" value="${esc(Q)}"><div id="res" style="margin-top:10px">${Q?list(found(),'search'):''}</div>`;
 
 const NAV=[['home','Home',ic.home],['moods','Moods',ic.moods],['library','Library',ic.lib],['search','Search',ic.search]];
