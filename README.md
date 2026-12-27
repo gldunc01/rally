@@ -11,7 +11,7 @@ A mood-based motivation app. Pick how you feel and Rally builds a playlist of pe
 2. Add one row per talk under the line `// weekly additions go below this line` in `index.html`:
    `["ID", "Title", "Speaker", "Channel", "c", "q", "hyped determined", "e", "YYYY-MM-DD"],`
    - kind: `f` faith, `c` everything else (keep faith to about 1 in 5)
-   - length: `q` under about 12 min, `t` talk, `s` sermon
+   - length: `q` under about 12 min, `t` talk, `s` sermon, `m` under 5 min (use `m` only for a YouTube Short, found at a youtube.com/shorts/ address, so the length is certain; add 2 to 4 each week so the Under 5 minutes shelf stays fresh)
    - moods: up to 4 of badass hyped determined getitdone excited fresh challenged procrastinating stuck lowconf stressed overwhelmed anxious burntout defeated sad lost grateful
    - `e` if explicit, `''` if clean
    - date added; rows dated in the last 14 days show on the New this week shelf

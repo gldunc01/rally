@@ -214,7 +214,7 @@ const ic={
 // first library date; talks added in later weekly batches carry their own date
 const LAUNCH='2026-12-26';
 // shown at the bottom of Library so it's easy to tell which copy a phone has
-const VERSION='Dec 26 new icon';
+const VERSION='Dec 27 under 5 minutes';
 const MOODS=[
  {id:'badass',name:'Like a badass',c:['#ff5a3c','#b3122e'],v:['For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.','2 Timothy 1:7']},
  {id:'hyped',name:'Hyped up',c:['#ff3d6e','#a3124a'],v:['I can do all things through Christ which strengtheneth me.','Philippians 4:13']},
@@ -237,7 +237,7 @@ const MOODS=[
 ];
 const M=Object.fromEntries(MOODS.map(m=>[m.id,m]));
 
-// kind: f = faith, c = champions. len: q = quick hit, t = talk, s = sermon
+// kind: f = faith, c = champions. len: q = quick hit, t = talk, s = sermon, m = under 5 min (YouTube Shorts only)
 const T=[
  ['XZ5rkA8GcDs','Who You Talking To?','Robert Madu','Elevation Church','f','s','lowconf defeated anxious',''],
  ['r5p64ayAp1E','I\u2019m Annoyed','Robert Madu','Elevation Church','f','s','stressed overwhelmed challenged',''],
@@ -449,10 +449,40 @@ const T=[
  ["Ta3IxnOcYGg", "It's Not Over Until I Win", "Les Brown", "VeeroesQuotes", "c", "q", "stuck defeated lowconf hyped", ""],
  ["yE8asv6BZzo", "Stay Hard: Talk on Confidence", "David Goggins", "BettermentTrail", "c", "q", "challenged lowconf badass determined", "e"],
  ["AmcGTRdXZeE", "I Will Win 2.0", "Motiversity mix", "Motiversity", "c", "q", "hyped determined getitdone", "e"],
- // weekly additions go below this line: [id, title, speaker, channel, f|c, q|t|s, moods, e or '', date added]
+ // weekly additions go below this line: [id, title, speaker, channel, f|c, q|t|s|m (m = YouTube Short, under 5 min), moods, e or '', date added]
+ ['hDJU6LUQjGY','3 Minutes That Will Change Your Mindset','David Goggins','Motivation Vault','c','m','badass determined stuck procrastinating','e'],
+ ['79JKYl1xBxA','When Motivation Doesn\u2019t Show Up','David Goggins','BND Mindset','c','m','stuck procrastinating getitdone','e'],
+ ['TU16eaHpmqc','Do What You Hate First','David Goggins','icarusarchive','c','m','procrastinating getitdone badass','e'],
+ ['ceQliAdasAQ','It\u2019s Not Over Until I Win (Short)','Les Brown','Pico Punchi','c','m','defeated determined hyped',''],
+ ['_fAPUAs46uQ','Three Things to Work On to Be Successful','Les Brown','Insider Wisdom','c','m','fresh determined lost',''],
+ ['3O40KZfNTbE','You Need to Hear This','Mel Robbins','Mel Robbins','c','m','lowconf anxious sad',''],
+ ['njZtqUek6mU','If You Are Struggling to Make a Decision','Mel Robbins','Mel Robbins','c','m','lost anxious overwhelmed',''],
+ ['8ZsuPCCLeUc','The Most Important Person in Your Life','Mel Robbins','Mel Robbins','c','m','lowconf grateful sad',''],
+ ['MpBSDxk4hwg','Find a Reason to Keep Going, or Stay Stuck','Eric Thomas','Eric Thomas','c','m','stuck defeated determined',''],
+ ['8kOePwmcCfE','It\u2019s Time to Level Up','Eric Thomas','Best Ever Motivation','c','m','hyped challenged fresh',''],
+ ['HrIZdKXKDvQ','You Gotta Want It!','Eric Thomas','Hope Ignited','c','m','hyped determined badass',''],
+ ['BYUTMQQnJ7w','The Importance of Commitment','Denzel Washington','MisterMoney','c','m','determined getitdone challenged',''],
+ ['BIgTwIpU2_0','His Key to Success: Put God First','Denzel Washington','Meaning Matters','c','m','grateful fresh lost',''],
+ ['IFwwJPANIOg','On Perseverance at the NAACP Image Awards','Denzel Washington','LYBL Brand','c','m','defeated challenged determined',''],
+ ['lHIyPJmtkVw','The Mamba Mentality (Short)','Kobe Bryant','Motivation Vault','c','m','badass hyped determined',''],
+ ['Q7tb8NUyK2A','On Getting Better Every Day','Kobe Bryant','OutOfSightSports','c','m','determined getitdone fresh',''],
+ ['RaKT2sq0xsM','I Made a Promise to Myself','Kobe Bryant','Under Da Hood Sports','c','m','badass determined challenged',''],
+ ['wdztVJg4ukQ','Nothing to Prove, Nothing to Hide','Lisa Nichols','Pendulum Summit','c','m','lowconf anxious grateful',''],
+ ['xE-cXl49Y2A','Other People\u2019s Opinions Aren\u2019t Your Business','Lisa Nichols','Karl Niilo','c','m','lowconf badass anxious',''],
+ ['7NZaOvWNrrs','Discipline Equals Freedom (Short)','Jocko Willink','PragerU','c','m','getitdone procrastinating stuck',''],
+ ['PuMrFMsfZto','Why Motivation Won\u2019t Save You','Jocko Willink','Evan Carmichael Highlights','c','m','procrastinating stuck burntout',''],
+ ['0ovYvWyzOIk','Pull That Other Person Outside of You','Inky Johnson','IAmUs','c','m','challenged determined',''],
+ ['dPhsp-zv8rc','Nothing Ever Grows in the Comfort Zone','Inky Johnson','Meaning Matters','c','m','challenged fresh stuck',''],
+ ['b8fbmwOND7c','Stop Being Driven by the Outcome','Inky Johnson','Key To Discipline','c','m','anxious overwhelmed stressed',''],
+ ['mvwEWa9X1JI','When God Doesn\u2019t Answer','Steven Furtick','Elevation Church','f','m','lost sad anxious',''],
+ ['Q4eW1wZln0s','Drop the Trash','Steven Furtick','Elevation Church','f','m','stressed overwhelmed fresh',''],
+ ['kvSe7aimpBQ','What If It Works Out?','Steven Furtick','Elevation Church','f','m','anxious excited fresh',''],
+ ['f4W4zSa36jk','Even If It Feels Like It\u2019s Over','Steven Furtick','Steven Furtick','f','m','defeated sad burntout',''],
+ ['EKPQio3_c8g','I\u2019m Working on Something','T.D. Jakes','John Wetmore','f','m','stuck fresh determined',''],
+ ['Z6L5ooEg7G0','How Do You Define Your Power?','Sarah Jakes Roberts','Success Story Podcast','f','m','lowconf badass grateful',''],
 ].map(([yt,title,sp,ch,k,len,m,e,added])=>({yt,title,sp,ch,k,len,e:!!e,moods:m.split(' '),added:added||LAUNCH}));
 const BY=Object.fromEntries(T.map(t=>[t.yt,t]));
-const LEN={q:'Quick hit',t:'Talk',s:'Sermon'};
+const LEN={q:'Quick hit',t:'Talk',s:'Sermon',m:'Under 5 min'};
 
 // seeded shuffle so each day's mixes feel fresh but stay steady through the day
 const daySeed=(()=>{const d=new Date();return d.getFullYear()*1000+d.getMonth()*40+d.getDate()})();
@@ -463,9 +493,9 @@ function mix(ts,seed){const c=seeded(ts.filter(t=>t.k==='c'),seed),f=seeded(ts.f
 const has=(t,ms)=>ms.some(m=>t.moods.includes(m));
 const MOMENTS=[
  {id:'morning',name:'Before 8 AM',sub:'Study hour fuel',c:['#ffb627','#e8590c'],pick:()=>T.filter(t=>has(t,['fresh','determined','grateful'])&&t.len!=='s')},
- {id:'workout',name:'Pre-workout',sub:'Lace up and go',c:['#ff3d6e','#8e0f3b'],pick:()=>T.filter(t=>has(t,['hyped','badass'])&&t.len==='q')},
+ {id:'workout',name:'Pre-workout',sub:'Lace up and go',c:['#ff3d6e','#8e0f3b'],pick:()=>T.filter(t=>has(t,['hyped','badass'])&&(t.len==='q'||t.len==='m'))},
  {id:'trash',name:'Trash talk',sub:'No feelings spared',c:['#2b2327','#000000'],pick:()=>T.filter(t=>t.e)},
- {id:'car',name:'In the car',sub:'Between calls and pickups',c:['#2fa39b','#14504d'],pick:()=>T.filter(t=>t.len!=='q')},
+ {id:'car',name:'In the car',sub:'Between calls and pickups',c:['#2fa39b','#14504d'],pick:()=>T.filter(t=>t.len!=='q'&&t.len!=='m')},
  {id:'study',name:'Study time',sub:'Stop putting it off',c:['#4c8fd8','#1d3e6b'],pick:()=>T.filter(t=>has(t,['procrastinating','getitdone']))},
  {id:'sunday',name:'Sunday reset',sub:'Before youth ministry',c:['#d9a35c','#7a4c1a'],pick:()=>T.filter(t=>t.k==='f'),faith:true}
 ];
@@ -516,6 +546,7 @@ function queueFor(key){
  if(key.startsWith('speaker-')){const s=SPEAKERS.find(y=>'speaker-'+y.id===key);return clean(s?fresh(s.ts):[])}
  if(key==='faith')return filt(clean(fresh(seeded(T.filter(t=>t.k==='f'),daySeed))));
  if(key==='new')return clean(T.filter(isNew));
+ if(key==='short')return clean(fresh(mix(T.filter(t=>t.len==='m'),daySeed)));
  if(key==='pep')return filt(clean(fresh(seeded(T.filter(t=>t.k==='c'),daySeed))));
  if(key==='women')return clean(fresh(mix(T.filter(t=>WOMEN.includes(t.sp)),daySeed)));
  if(key==='all')return filt(clean(T));
@@ -540,6 +571,7 @@ V.home=()=>{const w=verseToday();const rec=S.recent.map(i=>BY[i]).filter(Boolean
  <section><div class="sec-h"><h2>Made for your moments</h2></div><div class="row">${MOMENTS.filter(x=>!(S.clean&&x.id==='trash')).map(x=>`<a class="moment" href="#moment-${x.id}" style="background:linear-gradient(140deg,${x.c[0]},${x.c[1]})"><span>${x.id==='trash'?'Explicit':''}</span><div><b>${esc(x.name)}</b><br><span>${esc(x.sub)}</span></div></a>`).join('')}</div></section>
  <section class="word"><q>${esc(w.v[0])}</q><cite>${esc(w.v[1])}, KJV · Word for today</cite></section>
  ${rec.length?`<section><div class="sec-h"><h2>Pick up again</h2></div><div class="row">${rec.map(t=>tile(t,'recent')).join('')}</div></section>`:''}
+ ${shelf('Under 5 minutes','short','short')}
  ${shelf('New this week','new')}
  ${S.clean?'':shelf('Trash talk','moment-trash','moment-trash')}
  ${shelf('Pep talks','pep','pep')}
@@ -550,7 +582,7 @@ V.home=()=>{const w=verseToday();const rec=S.recent.map(i=>BY[i]).filter(Boolean
  <section class="word"><div class="sec-h"><h2>Your wins</h2><a href="#library">Open</a></div><p style="margin:0;color:var(--mute)">${S.wins.length?`You've logged ${S.wins.length} win${S.wins.length>1?'s':''}. Play them back when confidence is low.`:'Write down what you get done. On a hard day, play your own wins back.'}</p><div class="chips"><button class="pill a" data-addwin>Add a win</button>${S.wins.length?'<button class="pill o" data-reel>Play my wins</button>':''}</div></section>`};
 V.moods=()=>`<div class="hero"><h1>Moods</h1><p>Every mood has a verse and a playlist that mixes pep talks with faith.</p></div><div class="chips">${cleanBtn()}</div><div class="moods" style="margin-top:12px">${MOODS.map(moodBtn).join('')}</div>`;
 const chips=(kinds=true)=>`${kinds?`<div class="chips" role="group" aria-label="Filter">${[['all','Everything'],['c','Pep talks'],['f','Faith']].map(([v,l])=>`<button class="chip" data-fk="${v}" aria-pressed="${F.k===v}">${l}</button>`).join('')}${cleanBtn()}</div>`:`<div class="chips">${cleanBtn()}</div>`}
- <div class="chips" role="group" aria-label="Length">${[['all','Any length'],['q','Quick hits'],['t','Talks'],['s','Sermons']].map(([v,l])=>`<button class="chip" data-fl="${v}" aria-pressed="${F.len===v}">${l}</button>`).join('')}</div>`;
+ <div class="chips" role="group" aria-label="Length">${[['all','Any length'],['m','Under 5 min'],['q','Quick hits'],['t','Talks'],['s','Sermons']].map(([v,l])=>`<button class="chip" data-fl="${v}" aria-pressed="${F.len===v}">${l}</button>`).join('')}</div>`;
 function mhero(name,sub,c,key,v){return `<div class="mhero" style="background:linear-gradient(150deg,${c[0]},${c[1]});margin-inline:calc(50% - 50vw);padding-inline:max(18px,calc(50vw - 482px))">
  <p style="margin:0 0 6px;opacity:.85;font-weight:600">${esc(sub)}</p><h1>${esc(name)}</h1>
  ${v?`<q>${esc(v[0])}</q><cite>${esc(v[1])}, KJV</cite>`:''}
@@ -561,6 +593,7 @@ V.mood=id=>{const m=M[id];if(!m)return V.home();const key='mood-'+id;
 V.moment=id=>{const x=MOMENTS.find(y=>y.id===id);if(!x)return V.home();const key='moment-'+id;return mhero(x.name,x.sub,x.c,key)+(x.id==='trash'?'':`<div class="chips">${cleanBtn()}</div>`)+list(queueFor(key),key)};
 V.faith=()=>mhero('Faith shelf','Sermons and teaching',['#b3122e','#2a0f1a'],'faith',['Thy word is a lamp unto my feet, and a light unto my path.','Psalm 119:105'])+list(queueFor('faith'),'faith');
 V.pep=()=>mhero('Pep talks','Athletes, coaches, legends and hype',['#ff5a3c','#6e1717'],'pep')+chips(false)+count('pep')+list(queueFor('pep'),'pep');
+V.short=()=>mhero('Under 5 minutes','A quick talk when you need it',['#ffb627','#c2255c'],'short')+`<div class="chips">${cleanBtn()}</div>`+list(queueFor('short'),'short');
 V.women=()=>mhero('Women who win','Oprah, Serena, Simone, Lisa Nichols and more',['#ee7fa6','#a83a63'],'women')+list(queueFor('women'),'women');
 V.all=()=>`<div class="hero"><h1>All talks</h1></div>`+chips()+count('all')+list(queueFor('all'),'all');
 V.speakers=()=>`<div class="hero"><h1>Speakers</h1></div><div class="list">${SPEAKERS.map(s=>`<a class="trk" style="text-decoration:none" href="#speaker-${s.id}"><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(s.ts[0],'sm')}<div><b>${esc(s.name)}</b><span>${s.ts.some(t=>t.e)?'Explicit':'Speaker'}</span></div></div><span></span></a>`).join('')}</div>`;
