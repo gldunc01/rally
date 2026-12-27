@@ -1,6 +1,6 @@
 # Rally
 
-A mood-based motivation app. Pick how you feel and Rally builds a playlist of pep talks, trash talk and sermons, each with a Bible verse (KJV) for that mood.
+A mood-based motivation app. Pick how you feel and Rally builds a playlist of pep talks, trash talk and sermons, each with a Bible verse (NASB, quoted under the Lockman Foundation's permission terms: keep the copyright notice and stay well under 1,000 verses) for that mood.
 
 - One page: `index.html`. Talks play through YouTube's official embedded player and link to the original video. Nothing is downloaded or rehosted.
 - Saved talks, wins and settings stay in the browser on the device.

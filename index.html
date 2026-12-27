@@ -214,26 +214,27 @@ const ic={
 // first library date; talks added in later weekly batches carry their own date
 const LAUNCH='2026-12-26';
 // shown at the bottom of Library so it's easy to tell which copy a phone has
-const VERSION='Dec 27 under 5 minutes';
+const NASB_NOTE='<p class="empty" style="font-size:12px">Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org" target="_blank" rel="noopener">www.Lockman.org</a></p>';
+const VERSION='Dec 27 NASB';
 const MOODS=[
- {id:'badass',name:'Like a badass',c:['#ff5a3c','#b3122e'],v:['For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.','2 Timothy 1:7']},
- {id:'hyped',name:'Hyped up',c:['#ff3d6e','#a3124a'],v:['I can do all things through Christ which strengtheneth me.','Philippians 4:13']},
- {id:'determined',name:'Determined',c:['#e0483a','#6e1717'],v:['I press toward the mark for the prize of the high calling of God in Christ Jesus.','Philippians 3:14']},
- {id:'getitdone',name:'Get it done',c:['#ff7043','#9c2f12'],v:['And whatsoever ye do, do it heartily, as to the Lord, and not unto men.','Colossians 3:23']},
- {id:'excited',name:'Excited',c:['#ffb627','#d9480f'],v:['This is the day which the LORD hath made; we will rejoice and be glad in it.','Psalm 118:24']},
- {id:'fresh',name:'Fresh start',c:['#3fc895','#17694c'],v:['It is of the LORD\u2019s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.','Lamentations 3:22-23']},
- {id:'challenged',name:'Challenged',c:['#f2793a','#a8380c'],v:['Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.','Joshua 1:9']},
- {id:'procrastinating',name:'Procrastinating',c:['#c99a4e','#6b4b1f'],v:['Whatsoever thy hand findeth to do, do it with thy might.','Ecclesiastes 9:10']},
- {id:'stuck',name:'Unmotivated or stuck',c:['#a3836c','#4f3a2b'],v:['Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.','Isaiah 43:19']},
- {id:'lowconf',name:'Confidence is low',c:['#ee7fa6','#a83a63'],v:['I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.','Psalm 139:14']},
- {id:'stressed',name:'Stressed',c:['#2fa39b','#155a57'],v:['Come unto me, all ye that labour and are heavy laden, and I will give you rest.','Matthew 11:28']},
- {id:'overwhelmed',name:'Overwhelmed',c:['#4c8fd8','#1f4373'],v:['From the end of the earth will I cry unto thee, when my heart is overwhelmed: lead me to the rock that is higher than I.','Psalm 61:2']},
- {id:'anxious',name:'Anxious',c:['#5aa9c4','#235d72'],v:['Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.','Philippians 4:6']},
- {id:'burntout',name:'Burnt out',c:['#d06a43','#5e2817'],v:['But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.','Isaiah 40:31']},
- {id:'defeated',name:'Defeated',c:['#5d6e91','#262f48'],v:['Rejoice not against me, O mine enemy: when I fall, I shall arise; when I sit in darkness, the LORD shall be a light unto me.','Micah 7:8']},
- {id:'sad',name:'Sad',c:['#6a8bb2','#2e425a'],v:['The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.','Psalm 34:18']},
- {id:'lost',name:'Lost',c:['#7f9160','#3f4a2c'],v:['Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.','Proverbs 3:5-6']},
- {id:'grateful',name:'Grateful or reflective',c:['#d9a35c','#8a5a22'],v:['In every thing give thanks: for this is the will of God in Christ Jesus concerning you.','1 Thessalonians 5:18']}
+ {id:'badass',name:'Like a badass',c:['#ff5a3c','#b3122e'],v:['For God has not given us a spirit of timidity, but of power and love and discipline.','2 Timothy 1:7']},
+ {id:'hyped',name:'Hyped up',c:['#ff3d6e','#a3124a'],v:['I can do all things through Him who strengthens me.','Philippians 4:13']},
+ {id:'determined',name:'Determined',c:['#e0483a','#6e1717'],v:['I press on toward the goal for the prize of the upward call of God in Christ Jesus.','Philippians 3:14']},
+ {id:'getitdone',name:'Get it done',c:['#ff7043','#9c2f12'],v:['Whatever you do, do your work heartily, as for the Lord and not for people.','Colossians 3:23']},
+ {id:'excited',name:'Excited',c:['#ffb627','#d9480f'],v:['This is the day which the LORD has made; Let’s rejoice and be glad in it.','Psalm 118:24']},
+ {id:'fresh',name:'Fresh start',c:['#3fc895','#17694c'],v:['The LORD’S acts of mercy indeed do not end, For His compassions do not fail. They are new every morning; Great is Your faithfulness.','Lamentations 3:22-23']},
+ {id:'challenged',name:'Challenged',c:['#f2793a','#a8380c'],v:['Have I not commanded you? Be strong and courageous! Do not be terrified nor dismayed, for the LORD your God is with you wherever you go.','Joshua 1:9']},
+ {id:'procrastinating',name:'Procrastinating',c:['#c99a4e','#6b4b1f'],v:['Whatever your hand finds to do, do it with all your might.','Ecclesiastes 9:10']},
+ {id:'stuck',name:'Unmotivated or stuck',c:['#a3836c','#4f3a2b'],v:['Behold, I am going to do something new, Now it will spring up; Will you not be aware of it? I will even make a roadway in the wilderness, Rivers in the desert.','Isaiah 43:19']},
+ {id:'lowconf',name:'Confidence is low',c:['#ee7fa6','#a83a63'],v:['I will give thanks to You, because I am awesomely and wonderfully made; Wonderful are Your works, And my soul knows it very well.','Psalm 139:14']},
+ {id:'stressed',name:'Stressed',c:['#2fa39b','#155a57'],v:['Come to Me, all who are weary and burdened, and I will give you rest.','Matthew 11:28']},
+ {id:'overwhelmed',name:'Overwhelmed',c:['#4c8fd8','#1f4373'],v:['From the end of the earth I call to You when my heart is faint; Lead me to the rock that is higher than I.','Psalm 61:2']},
+ {id:'anxious',name:'Anxious',c:['#5aa9c4','#235d72'],v:['Do not be anxious about anything, but in everything by prayer and pleading with thanksgiving let your requests be made known to God.','Philippians 4:6']},
+ {id:'burntout',name:'Burnt out',c:['#d06a43','#5e2817'],v:['Yet those who wait for the LORD Will gain new strength; They will mount up with wings like eagles, They will run and not get tired, They will walk and not become weary.','Isaiah 40:31']},
+ {id:'defeated',name:'Defeated',c:['#5d6e91','#262f48'],v:['Do not rejoice over me, enemy of mine. Though I fall I will rise; Though I live in darkness, the LORD is a light for me.','Micah 7:8']},
+ {id:'sad',name:'Sad',c:['#6a8bb2','#2e425a'],v:['The LORD is near to the brokenhearted And saves those who are crushed in spirit.','Psalm 34:18']},
+ {id:'lost',name:'Lost',c:['#7f9160','#3f4a2c'],v:['Trust in the LORD with all your heart And do not lean on your own understanding. In all your ways acknowledge Him, And He will make your paths straight.','Proverbs 3:5-6']},
+ {id:'grateful',name:'Grateful or reflective',c:['#d9a35c','#8a5a22'],v:['In everything give thanks; for this is the will of God for you in Christ Jesus.','1 Thessalonians 5:18']}
 ];
 const M=Object.fromEntries(MOODS.map(m=>[m.id,m]));
 
@@ -569,7 +570,7 @@ V.home=()=>{const w=verseToday();const rec=S.recent.map(i=>BY[i]).filter(Boolean
  return `<div class="hero"><h1>${hello()}</h1><p>How are you feeling right now? Tap it and Rally builds the playlist.</p></div>
  <div class="moods">${MOODS.map(moodBtn).join('')}</div>
  <section><div class="sec-h"><h2>Made for your moments</h2></div><div class="row">${MOMENTS.filter(x=>!(S.clean&&x.id==='trash')).map(x=>`<a class="moment" href="#moment-${x.id}" style="background:linear-gradient(140deg,${x.c[0]},${x.c[1]})"><span>${x.id==='trash'?'Explicit':''}</span><div><b>${esc(x.name)}</b><br><span>${esc(x.sub)}</span></div></a>`).join('')}</div></section>
- <section class="word"><q>${esc(w.v[0])}</q><cite>${esc(w.v[1])}, KJV · Word for today</cite></section>
+ <section class="word"><q>${esc(w.v[0])}</q><cite>${esc(w.v[1])}, NASB · Word for today</cite></section>
  ${rec.length?`<section><div class="sec-h"><h2>Pick up again</h2></div><div class="row">${rec.map(t=>tile(t,'recent')).join('')}</div></section>`:''}
  ${shelf('Under 5 minutes','short','short')}
  ${shelf('New this week','new')}
@@ -585,13 +586,13 @@ const chips=(kinds=true)=>`${kinds?`<div class="chips" role="group" aria-label="
  <div class="chips" role="group" aria-label="Length">${[['all','Any length'],['m','Under 5 min'],['q','Quick hits'],['t','Talks'],['s','Sermons']].map(([v,l])=>`<button class="chip" data-fl="${v}" aria-pressed="${F.len===v}">${l}</button>`).join('')}</div>`;
 function mhero(name,sub,c,key,v){return `<div class="mhero" style="background:linear-gradient(150deg,${c[0]},${c[1]});margin-inline:calc(50% - 50vw);padding-inline:max(18px,calc(50vw - 482px))">
  <p style="margin:0 0 6px;opacity:.85;font-weight:600">${esc(sub)}</p><h1>${esc(name)}</h1>
- ${v?`<q>${esc(v[0])}</q><cite>${esc(v[1])}, KJV</cite>`:''}
+ ${v?`<q>${esc(v[0])}</q><cite>${esc(v[1])}, NASB</cite>`:''}
  <div class="btns"><button class="pill w" data-playall="${esc(key)}">${ic.play}Play all</button><button class="pill g" data-shuffle="${esc(key)}">Shuffle</button></div></div>`}
 const count=()=>'';
 V.mood=id=>{const m=M[id];if(!m)return V.home();const key='mood-'+id;
  return mhero(m.name,'Feeling',m.c,key,m.v)+chips()+count(key)+list(queueFor(key),key)};
 V.moment=id=>{const x=MOMENTS.find(y=>y.id===id);if(!x)return V.home();const key='moment-'+id;return mhero(x.name,x.sub,x.c,key)+(x.id==='trash'?'':`<div class="chips">${cleanBtn()}</div>`)+list(queueFor(key),key)};
-V.faith=()=>mhero('Faith shelf','Sermons and teaching',['#b3122e','#2a0f1a'],'faith',['Thy word is a lamp unto my feet, and a light unto my path.','Psalm 119:105'])+list(queueFor('faith'),'faith');
+V.faith=()=>mhero('Faith shelf','Sermons and teaching',['#b3122e','#2a0f1a'],'faith',['Your word is a lamp to my feet And a light to my path.','Psalm 119:105'])+list(queueFor('faith'),'faith');
 V.pep=()=>mhero('Pep talks','Athletes, coaches, legends and hype',['#ff5a3c','#6e1717'],'pep')+chips(false)+count('pep')+list(queueFor('pep'),'pep');
 V.short=()=>mhero('Under 5 minutes','A quick talk when you need it',['#ffb627','#c2255c'],'short')+`<div class="chips">${cleanBtn()}</div>`+list(queueFor('short'),'short');
 V.women=()=>mhero('Women who win','Oprah, Serena, Simone, Lisa Nichols and more',['#ee7fa6','#a83a63'],'women')+list(queueFor('women'),'women');
@@ -615,7 +616,7 @@ function route(){const h=(location.hash||'#home').slice(1);let html,tab='home';
  else if(h.startsWith('speaker-'))html=V.speaker(h.slice(8));
  else if(V[h]&&!['mood','moment','speaker'].includes(h)){html=V[h]();tab=['moods','library','search'].includes(h)?h:'home'}
  else html=V.home();
- document.getElementById('view').innerHTML=html;
+ document.getElementById('view').innerHTML=html+NASB_NOTE;
  document.getElementById('nav').innerHTML=NAV.map(([id,l,s])=>`<a href="#${id}" ${tab===id?'aria-current="page"':''}>${s}${l}</a>`).join('');
  const ni=document.getElementById('nameIn');if(ni)ni.addEventListener('change',()=>{S.name=ni.value.trim().slice(0,40);save()});
  const q=document.getElementById('q');if(q){q.addEventListener('input',()=>{Q=q.value;document.getElementById('res').innerHTML=Q?list(found(),'search'):''});if(!Q)q.focus()}
@@ -650,7 +651,7 @@ function drawPlayer(){const t=BY[P.q[P.i]];if(!t){pl.hidden=true;return}
  ${EMBED?`<button class="main" data-toggle>${P.playing?ic.pause+'Pause':ic.play+'Play'}</button>`:`<a class="main" href="${url(t)}" target="_blank" rel="noopener">${ic.yt}Watch on YouTube</a>`}
  <button data-next aria-label="Next talk">${ic.next}</button></div>
  <div class="pacts"><button class="pill o ${S.saved.includes(t.yt)?'on':''}" data-save="${esc(t.yt)}" aria-pressed="${S.saved.includes(t.yt)}">${ic.heart}${S.saved.includes(t.yt)?'Saved':'Save'}</button><button class="pill o" data-share="${esc(t.yt)}">${ic.share}Share</button>${EMBED?`<a class="pill o" href="${url(t)}" target="_blank" rel="noopener">${ic.yt}YouTube</a>`:''}</div>
- <div class="word" style="margin-top:22px"><q>${esc(m.v[0])}</q><cite>${esc(m.v[1])}, KJV</cite></div>
+ <div class="word" style="margin-top:22px"><q>${esc(m.v[0])}</q><cite>${esc(m.v[1])}, NASB</cite></div>
  ${up.length?`<div class="upnext"><h2>Up next</h2>${up.map(u=>`<div class="trk"><button class="meta" data-jump="${esc(u.yt)}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">${art(u,'sm')}<div><b>${esc(u.title)}</b><span>${esc(u.sp)}</span></div></button></div>`).join('')}</div>`:''}
  <p class="note">${EMBED?'Talks play from the speaker\u2019s own YouTube channel.':'In this preview, talks open on YouTube. Once Rally is online at its own address, they play right here.'}</p>`;
  drawBar();syncToggle();padForDock();
